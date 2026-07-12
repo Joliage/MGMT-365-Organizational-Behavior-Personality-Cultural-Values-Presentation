@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>MGMT 365 · Chapter 9 · Personality &amp; Cultural Values</title>
+<style>
+:root{
+  --yale:#00356B; --yale-deep:#001B3D; --yale-2:#12558C; --sky:#4B8FD1;
+  --pale:#EAF1F8; --paper:#F7FAFD; --gold:#C9A227; --line:#CDDDEC;
+  --ink:#14212E; --muted:#5D7183; --white:#fff;
+  --good:#1F8A4C; --warn:#C9A227; --bad:#C0472B;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#06182f}
+body{font-family:var(--sans);color:var(--ink)}
+#viewport{position:fixed;inset:0;overflow:hidden;
+  background:radial-gradient(1200px 700px at 50% -10%,#0a2a52 0%,#06182f 60%,#04101f 100%);}
+#stage{position:absolute;width:1280px;height:720px;transform-origin:top left;
+  background:var(--paper);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+
+/* ---------- slide base ---------- */
+.slide{position:absolute;inset:0;display:none;flex-direction:column;
+  padding:52px 66px 74px 78px;opacity:0;}
+.slide.show{display:flex;animation:rise .45s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.spine{position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(180deg,var(--yale),var(--yale-2))}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--yale-2);font-weight:600;display:flex;align-items:center;gap:10px}
+.eyebrow .lg{color:var(--gold);font-weight:700}
+h1.title{font-family:var(--serif);font-weight:700;font-size:52px;line-height:1.04;margin:14px 0 0;color:var(--yale-deep);letter-spacing:-.5px}
+h2.stitle{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1.06;margin:12px 0 0;color:var(--yale-deep);letter-spacing:-.4px}
+.lead{font-size:22px;line-height:1.5;color:var(--ink);margin:18px 0 0;max-width:1040px}
+.body{font-size:21px;line-height:1.52;color:var(--ink);margin-top:18px;max-width:1060px}
+.small{font-size:16px;color:var(--muted)}
+b,strong{color:var(--yale)}
+.hl{background:linear-gradient(180deg,transparent 62%,rgba(201,162,39,.34) 62%);padding:0 2px}
+
+ul.clean{list-style:none;margin:16px 0 0;padding:0}
+ul.clean>li{position:relative;padding-left:28px;margin:0 0 13px;font-size:20px;line-height:1.46;max-width:1040px}
+ul.clean>li::before{content:"▸";position:absolute;left:0;top:0;color:var(--sky);font-weight:800}
+ul.clean li b{color:var(--yale)}
+
+.two{display:flex;gap:34px;margin-top:20px}
+.two>div{flex:1}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+  box-shadow:0 8px 26px rgba(0,53,107,.06)}
+.panel h4{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--yale-2)}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--pale);color:var(--yale);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:4px 6px 0 0}
+.kw{color:var(--yale);font-weight:700}
+.def{border-left:4px solid var(--gold);background:#fbf7ea;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px;font-size:19px;line-height:1.45}
+.def .term{font-weight:800;color:var(--yale-deep)}
+.cite{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:auto;padding-top:10px}
+
+/* ---------- title slide ---------- */
+.title-slide{justify-content:center;background:
+  linear-gradient(135deg,#00284f 0%,#00356B 45%,#0a4a8f 100%);color:#fff;padding-left:90px}
+.title-slide .spine{display:none}
+.title-slide .eyebrow{color:#a9c8e8}
+.title-slide .eyebrow .lg{color:var(--gold)}
+.title-slide h1{color:#fff;font-size:66px;margin-top:18px}
+.title-slide .sub{font-size:24px;color:#cfe0f2;margin-top:20px;max-width:860px;line-height:1.5}
+.title-slide .meta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.title-slide .meta span{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;color:#dceaf7;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px}
+.chip-tools{background:var(--gold);color:#3a2f06!important;border-color:var(--gold)!important;font-weight:700}
+
+/* ---------- section divider ---------- */
+.divider{justify-content:center;background:linear-gradient(160deg,#001c3d,#00356B 70%);color:#fff;padding-left:96px}
+.divider .spine{background:var(--gold)}
+.divider .dnum{font-family:var(--mono);font-size:20px;letter-spacing:6px;color:var(--gold)}
+.divider h2{font-family:var(--serif);font-size:60px;line-height:1.03;margin:16px 0 0;color:#fff;max-width:900px}
+.divider .dsub{font-size:22px;color:#bcd4ec;margin-top:20px;max-width:820px;line-height:1.5}
+.divider .goals{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;max-width:900px}
+.divider .goals span{font-family:var(--mono);font-size:13px;color:#e6f0fa;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 12px}
+
+/* ---------- tool slide ---------- */
+.tool-slide{padding:34px 54px 70px 66px}
+.tool-slide .eyebrow{color:var(--yale-2)}
+.tool-slide h2.stitle{font-size:32px;margin-top:8px}
+.howto{font-size:16.5px;color:var(--muted);margin:8px 0 0;max-width:1080px}
+.howto b{color:var(--yale)}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--yale);font-weight:700}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(31,138,76,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,138,76,.55)}70%{box-shadow:0 0 0 9px rgba(31,138,76,0)}100%{box-shadow:0 0 0 0 rgba(31,138,76,0)}}
+.toolarea{flex:1;margin-top:14px;min-height:0;display:flex;gap:22px}
+
+/* shared tool bits */
+.shell{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,53,107,.07);padding:18px 20px;display:flex;flex-direction:column;min-height:0}
+.scrolly{overflow-y:auto;min-height:0}
+.scrolly::-webkit-scrollbar{width:9px}
+.scrolly::-webkit-scrollbar-thumb{background:#c3d6e8;border-radius:6px}
+.scrolly::-webkit-scrollbar-track{background:transparent}
+.btn{font-family:var(--sans);font-size:16px;font-weight:700;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;
+  background:var(--yale);color:#fff;transition:.15s;letter-spacing:.2px}
+.btn:hover{background:var(--yale-2)}
+.btn.ghost{background:var(--pale);color:var(--yale);border:1px solid var(--line)}
+.btn.ghost:hover{background:#dde9f5}
+.q{font-size:17px;line-height:1.35;color:var(--ink)}
+.likert{display:flex;gap:6px}
+.lk{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--muted);
+  font-weight:700;font-size:14px;cursor:pointer;transition:.12s}
+.lk:hover{border-color:var(--sky)}
+.lk.on{background:var(--yale);border-color:var(--yale);color:#fff}
+.scale-h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.5px;margin-bottom:6px}
+
+.barrow{margin:0 0 14px}
+.barrow .bl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.barrow .bl .nm{font-weight:700;color:var(--yale-deep)}
+.barrow .bl .vv{font-family:var(--mono);color:var(--muted)}
+.track{position:relative;height:22px;background:#edf3f9;border-radius:7px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.norm{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--gold);border-radius:2px}
+.norm::after{content:"norm";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;color:var(--gold)}
+
+.readout{background:var(--pale);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.readout b{color:var(--yale)}
+.big-num{font-family:var(--serif);font-size:34px;color:var(--yale);font-weight:700}
+
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:6px;background:#dbe7f2;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--yale);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,53,107,.35)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--yale);cursor:pointer;border:3px solid #fff}
+
+.choicecard{border:2px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;cursor:pointer;font-size:15.5px;line-height:1.35;transition:.14s;color:var(--ink)}
+.choicecard:hover{border-color:var(--sky)}
+.choicecard.sel{border-color:var(--yale);background:var(--pale);box-shadow:0 4px 14px rgba(0,53,107,.1)}
+.choicecard .lab{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+
+.svgwrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+svg{max-width:100%;max-height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px}
+.legend .li{display:flex;align-items:center;gap:7px;font-size:13.5px;cursor:pointer;user-select:none;font-weight:600}
+.legend .li .sw{width:14px;height:14px;border-radius:4px}
+.legend .li.off{opacity:.32}
+
+select{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--yale);background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+.lightbox{border-radius:14px;padding:20px;text-align:center;color:#fff;font-weight:700}
+
+/* ---------- nav chrome ---------- */
+#chrome{position:fixed;left:0;right:0;bottom:0;height:54px;z-index:50;display:flex;align-items:center;
+  justify-content:center;gap:16px;pointer-events:none}
+#chrome .bar{pointer-events:auto;display:flex;align-items:center;gap:14px;background:rgba(0,20,44,.82);
+  backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px 7px 16px}
+#chrome button{pointer-events:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;
+  width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.15s}
+#chrome button:hover{background:var(--gold);color:#1e1a06;border-color:var(--gold)}
+#counter{font-family:var(--mono);font-size:12.5px;color:#cfe0f2;letter-spacing:1px;min-width:74px;text-align:center}
+#counter b{color:#fff}
+#prog{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--sky),var(--gold));width:0;z-index:60;transition:width .3s}
+#hint{position:fixed;right:14px;bottom:64px;z-index:55;font-family:var(--mono);font-size:11px;color:#9fbdda;
+  background:rgba(0,20,44,.6);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.show{animation:none;opacity:1}
+  .fill,#prog{transition:none}
+  .live .dot{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="viewport">
+  <div id="stage">
+
+<!-- 0 TITLE -->
+<section class="slide title-slide show">
+  <div class="eyebrow">MGMT 365 · Organizational Behavior <span class="lg">· Live Demo</span></div>
+  <h1 class="title">Personality &amp;<br>Cultural Values</h1>
+  <div class="sub">Chapter 9 — <i>Organizational Behavior: Improving Performance and Commitment in the Workplace</i> · Colquitt, LePine &amp; Wesson</div>
+  <div class="meta">
+    <span>Chapter 9</span>
+    <span>7 Learning Goals · 9.1–9.7</span>
+    <span>The Big Five · CANOE</span>
+    <span class="chip-tools">11 tools you can run live ▶</span>
+  </div>
+</section>
+
+<!-- 1 CHAPTER MAP -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">CHAPTER 9</div>
+  <h2>Seven questions this chapter answers</h2>
+  <div class="goals">
+    <span>9.1 · What is personality? What are cultural values?</span>
+    <span>9.2 · What are the “Big Five”?</span>
+    <span>9.3 · Is personality driven by nature or by nurture?</span>
+    <span>9.4 · Other taxonomies beyond the Big Five</span>
+    <span>9.5 · Taxonomies of cultural values</span>
+    <span>9.6 · How personality affects performance &amp; commitment</span>
+    <span>9.7 · Are personality tests useful for hiring?</span>
+  </div>
+  <div class="dsub">Every question below has a matching hands-on tool later in the deck. Watch for the green <b style="color:#8fd3aa">● Live Tool</b> badge.</div>
+</section>
+
+<!-- 2 WHERE IT FITS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Orientation <span class="lg">· The integrative model of OB</span></div>
+  <h2 class="stitle">Where personality lives in the model</h2>
+  <p class="body" style="margin-top:14px">Personality and cultural values are <b>individual characteristics</b> — sitting beside <i>ability</i>. They shape the mechanisms every employee runs on, and those mechanisms drive the two outcomes the whole book is about.</p>
+  <div style="display:flex;align-items:stretch;gap:16px;margin-top:26px">
+    <div class="panel" style="flex:1.05"><h4>Individual characteristics</h4>
+      <div style="font-size:19px;line-height:1.5">Personality &amp; Cultural Values<br>Ability</div></div>
+    <div style="display:flex;align-items:center;font-size:30px;color:var(--sky);font-weight:800">→</div>
+    <div class="panel" style="flex:1.3"><h4>Individual mechanisms</h4>
+      <div style="font-size:17px;line-height:1.55">Satisfaction · Stress · Motivation<br>Trust, Justice &amp; Ethics · Learning</div></div>
+    <div style="display:flex;align-items:center;font-size:30px;color:var(--sky);font-weight:800">→</div>
+    <div class="panel" style="flex:1;background:var(--yale);border-color:var(--yale)"><h4 style="color:#bcd9f4">Outcomes</h4>
+      <div style="font-size:19px;line-height:1.5;color:#fff;font-weight:700">Job Performance<br>Organizational Commitment</div></div>
+  </div>
+  <p class="lead" style="font-size:19px;color:var(--muted);margin-top:26px">Bottom line: <b>“what people are like”</b> ripples all the way through to what they do and whether they stay.</p>
+</section>
+
+<!-- 3 MARRIOTT -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Opening Case <span class="lg">· Marriott</span></div>
+  <h2 class="stitle">“Hire friendly, train technical”</h2>
+  <div class="two" style="margin-top:22px">
+    <div>
+      <ul class="clean">
+        <li>Marriott screens applicants for being <b>helpful, cordial, kind, and sociable</b> — reasoning that job skills can be taught, but core traits are more hard-wired.</li>
+        <li>Beyond interviews, it uses an <b>online assessment</b> that “tests personality,” measuring friendliness and <b>dependability</b>.</li>
+        <li>Hire more of the top-scoring people and you see <b>less turnover</b> — which matters because careers here are long.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel"><h4>Why traits matter so much here</h4>
+        <div style="font-size:19px;line-height:1.5">Average tenure for a hotel general manager: <span class="big-num">25 yrs</span></div>
+        <div class="small" style="margin-top:10px">People hired into one role often hold many others. A former COO started as a server; a VP started in sales.</div>
+        <div style="margin-top:12px"><span class="tag">Quarter Century Club</span><span class="tag">Free weekend stays for life</span></div>
+      </div>
+      <p class="small" style="margin-top:16px">The assessment Marriott used was built by <b>Kronos</b> — the same test behind hiring at Best Buy, Target, CVS and more. You’ll run a version of it later. ▶</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 DIVIDER 9.1 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.1</div>
+  <h2>What is personality?<br>What are cultural values?</h2>
+  <div class="dsub">The two lenses: <b>what people are like</b>, and <b>where they’re from</b>.</div>
+</section>
+
+<!-- 5 PERSONALITY DEFINED -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Definition <span class="lg">· 9.1</span></div>
+  <h2 class="stitle">Personality</h2>
+  <div class="def"><span class="term">Personality</span> — the structures and propensities inside people that explain their characteristic patterns of <b>thought, emotion, and behavior</b>.</div>
+  <ul class="clean" style="margin-top:20px">
+    <li>It creates your <b>social reputation</b> — how friends, family, coworkers, and supervisors perceive you.</li>
+    <li>Personality captures <b>what people are like</b>. That contrasts with <i>ability</i> (Ch. 10), which captures <b>what people can do</b>.</li>
+    <li>“A good personality” is a shortcut — really, personality is a <b>collection of many traits</b>.</li>
+  </ul>
+</section>
+
+<!-- 6 TRAITS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Definition <span class="lg">· 9.1</span></div>
+  <h2 class="stitle">Traits</h2>
+  <div class="def"><span class="term">Traits</span> — recurring regularities or trends in people’s responses to their environment.</div>
+  <p class="body">Adjectives like <span class="hl">responsible</span>, <span class="hl">easygoing</span>, <span class="hl">polite</span>, and <span class="hl">reserved</span> are traits we use to sum someone up.</p>
+  <div class="panel" style="margin-top:20px"><h4>Nature + Nurture</h4>
+    <div style="font-size:19px;line-height:1.5">Traits are a function of both your <b>genes</b> and your <b>environment</b> — and one big piece of environment is the <b>culture</b> you were raised in.</div>
+  </div>
+  <p class="lead" style="font-size:19px;margin-top:18px">A responsible person in the U.S. may act differently than a responsible person in China — same trait, expressed through a different culture.</p>
+</section>
+
+<!-- 7 CULTURAL VALUES -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Definition <span class="lg">· 9.1</span></div>
+  <h2 class="stitle">Cultural values</h2>
+  <div class="def"><span class="term">Cultural values</span> — shared beliefs about desirable <b>end states</b> or <b>modes of conduct</b> in a given culture.</div>
+  <ul class="clean" style="margin-top:20px">
+    <li>They capture <b>what cultures are like</b>. Adjectives such as <i>traditional, informal, risk-averse,</i> or <i>assertive</i> summarize a nation’s culture.</li>
+    <li>Culture shapes both the <b>development</b> of your traits and how those traits get <b>expressed</b> day to day.</li>
+    <li>So explaining “what you’re like” also requires an awareness of “<b>where you’re from</b>.”</li>
+  </ul>
+</section>
+
+<!-- 8 1710 ADJECTIVES -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">The problem of scale <span class="lg">· 9.1 → 9.2</span></div>
+  <h2 class="stitle">Describing a person could take forever</h2>
+  <p class="body">Ask someone to describe their first college roommate and the adjectives keep coming — funny, outgoing, frugal, organized… you could list a hundred.</p>
+  <div class="panel" style="margin-top:22px;display:flex;align-items:center;gap:26px">
+    <div class="big-num" style="font-size:56px">1,710</div>
+    <div style="font-size:19px;line-height:1.5">adjectives for personality traits appear in the third edition of <i>Webster’s Unabridged Dictionary</i> — from <i>abrasive</i> and <i>arrogant</i> to <i>audacious</i> and <i>awkward</i>.</div>
+  </div>
+  <p class="lead" style="margin-top:22px">We need a way to <b>compress</b> those thousands of words into a handful of dimensions. That’s the Big Five. →</p>
+</section>
+
+<!-- 9 DIVIDER 9.2 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.2</div>
+  <h2>The Big Five</h2>
+  <div class="dsub">Almost every trait word is a variation of just <b>five broad factors</b>. Remember them with one word: <b style="color:var(--gold)">CANOE</b>.</div>
+</section>
+
+<!-- 10 BIG FIVE INTRO -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">The taxonomy <span class="lg">· 9.2</span></div>
+  <h2 class="stitle">Five factors, one paddle-boat mnemonic</h2>
+  <p class="body" style="margin-top:12px">Most of those 1,710 adjectives collapse into five dimensions that summarize our personalities:</p>
+  <div style="display:flex;gap:12px;margin-top:22px">
+    <div class="panel" style="flex:1;text-align:center;border-top:5px solid #00356B"><div class="big-num">C</div><div style="font-weight:700;color:var(--yale-deep)">Conscientiousness</div></div>
+    <div class="panel" style="flex:1;text-align:center;border-top:5px solid #12558C"><div class="big-num">A</div><div style="font-weight:700;color:var(--yale-deep)">Agreeableness</div></div>
+    <div class="panel" style="flex:1;text-align:center;border-top:5px solid #4B8FD1"><div class="big-num">N</div><div style="font-weight:700;color:var(--yale-deep)">Neuroticism</div></div>
+    <div class="panel" style="flex:1;text-align:center;border-top:5px solid #C9A227"><div class="big-num">O</div><div style="font-weight:700;color:var(--yale-deep)">Openness</div></div>
+    <div class="panel" style="flex:1;text-align:center;border-top:5px solid #6B8CAE"><div class="big-num">E</div><div style="font-weight:700;color:var(--yale-deep)">Extraversion</div></div>
+  </div>
+  <p class="lead" style="font-size:19px;margin-top:24px;color:var(--muted)">The labels are hard to keep straight — even the authors wished for a memory trick. Spell the first letters and you get <b>CANOE</b>.</p>
+</section>
+
+<!-- 11 FIGURE 9-1 TABLE -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Figure 9-1 <span class="lg">· Trait adjectives by dimension</span></div>
+  <h2 class="stitle">What sits inside each factor</h2>
+  <div style="display:flex;gap:12px;margin-top:20px;flex:1">
+    <div class="panel" style="flex:1;padding:16px"><h4 style="color:#00356B">C · Conscientiousness</h4>
+      <div style="font-size:14.5px;line-height:1.7"><b style="color:#00356B">High:</b> dependable, organized, reliable, ambitious, hardworking<br><span style="color:var(--muted)"><b>Low:</b> careless, sloppy, lazy, irresponsible</span></div></div>
+    <div class="panel" style="flex:1;padding:16px"><h4 style="color:#12558C">A · Agreeableness</h4>
+      <div style="font-size:14.5px;line-height:1.7"><b style="color:#12558C">High:</b> kind, cooperative, sympathetic, helpful, warm<br><span style="color:var(--muted)"><b>Low:</b> critical, callous, selfish, rude, cold</span></div></div>
+    <div class="panel" style="flex:1;padding:16px"><h4 style="color:#4B8FD1">N · Neuroticism</h4>
+      <div style="font-size:14.5px;line-height:1.7"><b style="color:#3f7dbb">High:</b> nervous, moody, emotional, insecure, jealous<br><span style="color:var(--muted)"><b>Low:</b> calm, steady, relaxed, secure, contented</span></div></div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:12px">
+    <div class="panel" style="flex:1;padding:16px"><h4 style="color:#B08C1F">O · Openness</h4>
+      <div style="font-size:14.5px;line-height:1.7"><b style="color:#a07f16">High:</b> curious, imaginative, creative, complex, refined<br><span style="color:var(--muted)"><b>Low:</b> conventional, conforming, simple, traditional</span></div></div>
+    <div class="panel" style="flex:1;padding:16px"><h4 style="color:#546E8C">E · Extraversion</h4>
+      <div style="font-size:14.5px;line-height:1.7"><b style="color:#455d78">High:</b> talkative, sociable, passionate, assertive, bold<br><span style="color:var(--muted)"><b>Low:</b> quiet, shy, inhibited, reserved, submissive</span></div></div>
+  </div>
+</section>
+
+<!-- 12 TOOL: TRAIT EXPLORER -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 1 of 11 · maps to 9.2</div>
+  <h2 class="stitle">Build a personality</h2>
+  <p class="howto">How to use: <b>drag the five sliders</b> from low to high. The written portrait and the trait words light up as you move — no coding, just move the handles and read the person you’ve made.</p>
+  <div class="toolarea" id="tool-trait"></div>
+</section>
+
+<!-- 13 TOOL: BIG FIVE ASSESSMENT -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 2 of 11 · maps to 9.2</div>
+  <h2 class="stitle">Your own Big Five profile</h2>
+  <p class="howto">How to use: for each statement, <b>tap a number from 1 (very inaccurate) to 5 (very accurate)</b>. Your five scores build on the right and compare against the class norm — the same 20-item measure from the textbook’s OB Assessments.</p>
+  <div class="toolarea" id="tool-bigfive"></div>
+</section>
+
+<!-- 14 DIVIDER 9.3 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.3</div>
+  <h2>Nature or nurture?</h2>
+  <div class="dsub">Do we inherit our traits, or grow them from experience? The honest answer: <b>both</b> — but genes matter more than people expect.</div>
+</section>
+
+<!-- 15 NATURE VS NURTURE -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">The debate <span class="lg">· 9.3</span></div>
+  <h2 class="stitle">Why it’s hard to untangle</h2>
+  <p class="body">Say you’re extraverted and so are your parents. Did you inherit an “extraversion gene,” or copy their behavior and get rewarded for it? In everyday life you <b>can’t tell</b> — nature and nurture act together.</p>
+  <div class="two" style="margin-top:22px">
+    <div class="panel"><h4>Method 1 · Twins reared apart</h4><div style="font-size:18px;line-height:1.5">Study identical twins <b>adopted by different families</b>. Shared genes, different environments — so similarities point to <b>nature</b>.</div></div>
+    <div class="panel"><h4>Method 2 · The same people over time</h4><div style="font-size:18px;line-height:1.5">Track personality across decades. A strong genetic component means your profile at 21 should resemble your profile at 50.</div></div>
+  </div>
+</section>
+
+<!-- 16 TWIN STUDIES -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Evidence <span class="lg">· 9.3 · University of Minnesota</span></div>
+  <h2 class="stitle">Genes account for a real slice of each trait</h2>
+  <p class="body" style="margin-top:12px">Identical twins share <b>100%</b> of their genes. Raised apart, their extraversion scores still line up — that can only be nature. Pooling many twin studies, roughly <b>35–45%</b> of the variation in personality is genetic.</p>
+  <div class="panel" style="margin-top:22px;background:var(--pale)">
+    <div style="font-size:18px;line-height:1.6">Extraversion carries the biggest genetic share; agreeableness the smallest. The next tool lets you see all five side by side. ▶</div>
+  </div>
+  <p class="small" style="margin-top:16px">Key idea: “heritable” does <b>not</b> mean “fixed.” It means part of the difference between people traces to genes.</p>
+</section>
+
+<!-- 17 TOOL: HERITABILITY -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 3 of 11 · maps to 9.3</div>
+  <h2 class="stitle">How much is nature? How much is nurture?</h2>
+  <p class="howto">How to use: <b>tap the Genes / Environment switch</b> to flip the view, and <b>click any bar</b> to read what that number means. Figures are the genetic share of variation from twin research.</p>
+  <div class="toolarea" id="tool-herit"></div>
+</section>
+
+<!-- 18 CHANGE OVER TIME -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Stability &amp; change <span class="lg">· 9.3 · Figure 9-2</span></div>
+  <h2 class="stitle">Personality drifts — slowly</h2>
+  <p class="body" style="margin-top:12px">A synthesis of 92 studies (50,000+ people) tracked traits across the lifespan. In standard-deviation terms, a change of <b>.20 is small, .50 medium, .80 large</b>.</p>
+  <ul class="clean" style="margin-top:14px">
+    <li><b>Extraversion</b> and <b>openness</b> stay quite stable — they’re the most gene-dependent (openness jumps once from teens to college, then flattens).</li>
+    <li><b>Conscientiousness</b> rises, <b>agreeableness</b> rises, and <b>neuroticism</b> falls as we age.</li>
+    <li>But any shift is <b>gradual</b> — you’d only notice it in a friend you’ve known for years.</li>
+  </ul>
+</section>
+
+<!-- 19 TOOL: LIFESPAN -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 4 of 11 · maps to 9.3</div>
+  <h2 class="stitle">Trace a trait across a lifetime</h2>
+  <p class="howto">How to use: <b>click the colored trait names</b> to show or hide each line. Watch conscientiousness climb and neuroticism fall from the teens through the 60s. Based on Figure 9-2.</p>
+  <div class="toolarea" id="tool-life"></div>
+</section>
+
+<!-- 20 DIVIDER DEEP DIVE -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">THE BIG FIVE · UP CLOSE</div>
+  <h2>One factor at a time</h2>
+  <div class="dsub">Each dimension comes with a signature <b>goal</b> people chase — and a very different story about which jobs it helps.</div>
+</section>
+
+<!-- 21 CONSCIENTIOUSNESS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">C · Conscientiousness <span class="lg">· dependable, organized, driven</span></div>
+  <h2 class="stitle">The single best predictor of job performance</h2>
+  <div class="def" style="border-color:#00356B;background:#eef4fb"><span class="term">Accomplishment striving</span> — a strong desire to finish task-related goals as a way of expressing personality.</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>It’s hard to imagine a job where being dependable and hardworking <b>doesn’t</b> help — so of all the Big Five, conscientiousness has the <b>biggest effect on performance</b>.</li>
+    <li>Conscientious salespeople <b>set higher goals</b> and commit to them harder than their peers.</li>
+  </ul>
+</section>
+
+<!-- 22 CONSCIENTIOUSNESS BENEFITS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">C · Conscientiousness <span class="lg">· long-run payoffs</span></div>
+  <h2 class="stitle">It pays off for decades — and for your health</h2>
+  <div class="two" style="margin-top:20px">
+    <div class="panel"><h4>Berkeley Intergenerational Study</h4><div style="font-size:18px;line-height:1.5"><b>Childhood</b> conscientiousness predicted <b>career success</b> (income, prestige) five decades later — an effect roughly <b>twice</b> as strong as the other Big Five.</div></div>
+    <div class="panel"><h4>Conscientious people live longer</h4><div style="font-size:18px;line-height:1.5">Tracking 1,528 children into old age, childhood conscientiousness predicted <b>lower mortality</b> — less alcohol and smoking, fewer risky behaviors as a driver or pedestrian.</div></div>
+  </div>
+  <p class="lead" style="font-size:19px;margin-top:22px;color:var(--muted)">Why so valuable? Conscientious people channel effort into the task and simply <b>follow through</b>.</p>
+</section>
+
+<!-- 23 AGREEABLENESS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">A · Agreeableness <span class="lg">· warm, cooperative, kind</span></div>
+  <h2 class="stitle">Getting along, not getting ahead</h2>
+  <div class="def" style="border-color:#12558C;background:#eef4fb"><span class="term">Communion striving</span> — a strong desire to gain acceptance in personal relationships as a way of expressing personality.</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>Unlike conscientiousness, agreeableness <b>isn’t</b> tied to performance in every job. A manager sometimes has to be <b>disagreeable</b> — putting the unit above the wish to be liked.</li>
+    <li>Where it shines: <b>service jobs</b>. Agreeable employees have stronger customer-service skills and defuse conflict instead of escalating it.</li>
+    <li>“Lived-day” recordings found agreeable people <b>swear less</b> and use more words that build rapport.</li>
+  </ul>
+</section>
+
+<!-- 24 EXTRAVERSION -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">E · Extraversion <span class="lg">· talkative, assertive, bold</span></div>
+  <h2 class="stitle">Reaching for power and influence</h2>
+  <div class="def" style="border-color:#546E8C;background:#f0f3f7"><span class="term">Status striving</span> — a strong desire to obtain power and influence within a social structure.</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>Extraverts more often <b>emerge as leaders</b> and get rated as more effective — people read energetic, outgoing types as “more leaderlike.”</li>
+    <li>It’s the easiest trait to judge at <b>zero acquaintance</b> — about <b>5 minutes</b> with a stranger and you know. Almost everyone already self-labels “extravert” or “introvert.”</li>
+  </ul>
+</section>
+
+<!-- 25 POSITIVE AFFECTIVITY -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">E · Extraversion <span class="lg">· why extraverts are happier</span></div>
+  <h2 class="stitle">Positive affectivity</h2>
+  <div class="def" style="border-color:#546E8C;background:#f0f3f7"><span class="term">Positive affectivity</span> — a dispositional tendency to experience pleasant, engaging moods like enthusiasm, excitement, and elation.</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>That built-in good mood is why extraverts tend to be <b>more satisfied with their jobs</b> — and their lives.</li>
+    <li>Genes shape job satisfaction largely <b>through</b> extraversion (and neuroticism). Twins reared apart show correlated satisfaction even in totally different jobs.</li>
+    <li>Extraverts report more positive life events — clubs, teams, raises, awards — though they spend so much time out that they call home a little less. </li>
+  </ul>
+</section>
+
+<!-- 26 TOOL: MOOD CIRCUMPLEX -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 5 of 11 · maps to E &amp; N</div>
+  <h2 class="stitle">The mood wheel</h2>
+  <p class="howto">How to use: <b>click any slice</b> of the wheel to see its moods. Two zones are special — the top-right is where <b>extraverts</b> live (positive affectivity) and the top-left is where <b>neurotics</b> live (negative affectivity). Based on Figure 9-3.</p>
+  <div class="toolarea" id="tool-mood"></div>
+</section>
+
+<!-- 27 NEUROTICISM -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">N · Neuroticism <span class="lg">· nervous, moody, insecure</span></div>
+  <h2 class="stitle">Negative affectivity — the flip side</h2>
+  <div class="def" style="border-color:#4B8FD1;background:#eef5fb"><span class="term">Negative affectivity</span> — a dispositional tendency to experience unpleasant moods like hostility, nervousness, and annoyance.</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>After conscientiousness, neuroticism is the <b>second most important</b> Big Five factor for performance — most jobs benefit from people who are calm, steady, and secure.</li>
+    <li>Sometimes it’s named by its opposite: <b>Emotional Stability</b> or <b>Emotional Adjustment</b>.</li>
+    <li>One way to measure it: the <b>Gripe Index</b> — how dissatisfied you are with ordinary, neutral things. ▶</li>
+  </ul>
+</section>
+
+<!-- 28 NEUROTICISM STRESS + LOCUS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">N · Neuroticism <span class="lg">· stress, Type A, control</span></div>
+  <h2 class="stitle">How neuroticism colors stress and control</h2>
+  <div class="two" style="margin-top:18px">
+    <div>
+      <div class="panel" style="margin-bottom:12px"><h4>Differential exposure</h4><div style="font-size:16.5px;line-height:1.45">More likely to <b>appraise</b> everyday situations as stressful — so they feel hit by stressors more often.</div></div>
+      <div class="panel"><h4>Differential reactivity</h4><div style="font-size:16.5px;line-height:1.45">Less likely to believe they can <b>cope</b> with the stressors they face.</div></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:12px;background:var(--pale)"><h4>Type A vs Type B</h4><div style="font-size:16.5px;line-height:1.45">Neuroticism drives the <b>Type A Behavior Pattern</b>; calmer people trend Type B.</div></div>
+      <div class="def" style="margin-top:0"><span class="term">Locus of control</span> — whether you credit events to <b>yourself</b> (internal) or to luck, chance, and fate (external). Neurotic people lean <b>external</b>. An internal locus links to higher satisfaction, performance, health, and pay.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 TOOL: GRIPE INDEX -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 6 of 11 · maps to N</div>
+  <h2 class="stitle">The Gripe Index</h2>
+  <p class="howto">How to use: for each ordinary item, <b>tap Dissatisfied, Neutral, or Satisfied</b>. Your running score appears at the bottom — griping about neutral things can signal negative affectivity. This is Table 9-1, the Neutral Objects Questionnaire.</p>
+  <div class="toolarea" id="tool-gripe"></div>
+</section>
+
+<!-- 30 TOOL: LOCUS OF CONTROL -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 7 of 11 · maps to N</div>
+  <h2 class="stitle">Internal or external? Your locus of control</h2>
+  <p class="howto">How to use: each row shows two beliefs. <b>Tap the one closer to you</b> — left or right. Your leaning (internal vs external) is scored live. Statements come from Table 9-2.</p>
+  <div class="toolarea" id="tool-locus"></div>
+</section>
+
+<!-- 31 OPENNESS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">O · Openness to experience <span class="lg">· curious, imaginative, complex</span></div>
+  <h2 class="stitle">The factor with the most nicknames</h2>
+  <p class="body" style="margin-top:12px">Open people are <b>curious, imaginative, creative, refined, and sophisticated</b>. You’ll also see it called <i>Inquisitiveness</i>, <i>Intellectualness</i>, or even <i>Culture</i> (the fine-wine-and-classical-music sense).</p>
+  <ul class="clean" style="margin-top:14px">
+    <li>Like agreeableness and extraversion, openness helps in <b>some</b> jobs, not all — so it isn’t tied to performance across the board.</li>
+    <li>It wins in <b>fluid, fast-changing</b> roles: open employees learn faster and abandon the “old way” sooner. Here, conscientious people can lag — their persistence keeps them on tried-and-true strategies too long.</li>
+  </ul>
+</section>
+
+<!-- 32 OPENNESS CREATIVITY -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">O · Openness <span class="lg">· Figure 9-4 · the creativity engine</span></div>
+  <h2 class="stitle">Where creativity comes from</h2>
+  <div style="display:flex;align-items:center;gap:14px;margin-top:26px">
+    <div class="panel" style="flex:1;text-align:center"><h4>Cognitive ability</h4><div style="font-size:16px;color:var(--muted)">smart</div></div>
+    <div style="font-size:26px;color:var(--sky);font-weight:800">+</div>
+    <div class="panel" style="flex:1;text-align:center"><h4>Openness</h4><div style="font-size:16px;color:var(--muted)">open</div></div>
+    <div style="font-size:26px;color:var(--sky);font-weight:800">→</div>
+    <div class="panel" style="flex:1;text-align:center;background:#fbf7ea;border-color:var(--gold)"><h4 style="color:#a07f16">Creative thought</h4></div>
+    <div style="font-size:26px;color:var(--sky);font-weight:800">→</div>
+    <div class="panel" style="flex:1;text-align:center;background:var(--yale);border-color:var(--yale)"><h4 style="color:#bcd9f4">Creative performance</h4></div>
+  </div>
+  <p class="lead" style="margin-top:26px">Openness pushes people toward <b>artistic and scientific</b> fields, where novel, original output is everything. It’s also key to cultures of innovation — at BMW there’s never a penalty for proposing outlandish ideas.</p>
+</section>
+
+<!-- 33 DIVIDER 9.4 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.4</div>
+  <h2>Beyond the Big Five</h2>
+  <div class="dsub">Two frameworks you’ll meet at work: the <b>Myers-Briggs Type Indicator</b> and Holland’s <b>RIASEC</b> interest model.</div>
+</section>
+
+<!-- 34 MBTI -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.4 <span class="lg">· Myers-Briggs Type Indicator (MBTI)</span></div>
+  <h2 class="stitle">16 types, four preferences</h2>
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <div class="panel" style="flex:1;padding:14px"><h4>E ↔ I</h4><div style="font-size:14.5px;line-height:1.4">Energized by <b>people</b> vs by <b>private reflection</b></div></div>
+    <div class="panel" style="flex:1;padding:14px"><h4>S ↔ N</h4><div style="font-size:14.5px;line-height:1.4"><b>Sensing</b> facts vs <b>Intuition</b> &amp; theory</div></div>
+    <div class="panel" style="flex:1;padding:14px"><h4>T ↔ F</h4><div style="font-size:14.5px;line-height:1.4"><b>Thinking</b> logic vs <b>Feeling</b> for others</div></div>
+    <div class="panel" style="flex:1;padding:14px"><h4>J ↔ P</h4><div style="font-size:14.5px;line-height:1.4"><b>Judging</b> plans vs <b>Perceiving</b> flexibility</div></div>
+  </div>
+  <ul class="clean" style="margin-top:18px">
+    <li>Built on Carl Jung’s types; managers skew toward <b>“TJ.”</b> An “ISTJ,” for example, prefers Introversion, Sensing, Thinking, Judging.</li>
+    <li>Popular partly because <b>there’s no “bad” type</b> — nobody gets negative news. But there’s little evidence it predicts performance, so use it for <b>team-building, not hiring</b>.</li>
+  </ul>
+</section>
+
+<!-- 35 RIASEC -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.4 <span class="lg">· Holland’s RIASEC · vocational interests</span></div>
+  <h2 class="stitle">Interests that pull you toward careers</h2>
+  <div class="def"><span class="term">Interests</span> — expressions of personality that steer behavior through stable likes and dislikes, explaining why people gravitate to some careers and away from others.</div>
+  <p class="body" style="margin-top:14px">Holland sorts interests into <b>six types</b> — Realistic, Investigative, Artistic, Social, Enterprising, Conventional — arranged as a hexagon. The premise: you’ll have more <b>satisfaction and longevity</b> in jobs that <b>match your type</b>. Explore all six next. ▶</p>
+</section>
+
+<!-- 36 TOOL: RIASEC -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 8 of 11 · maps to 9.4</div>
+  <h2 class="stitle">Explore Holland’s hexagon</h2>
+  <p class="howto">How to use: <b>click any of the six points</b> on the hexagon to see its traits and sample careers. Neighbors on the hexagon are more alike; opposites are least alike. The axes show Data↔Ideas and People↔Things. Based on Figure 9-6.</p>
+  <div class="toolarea" id="tool-riasec"></div>
+</section>
+
+<!-- 37 DIVIDER 9.5 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.5</div>
+  <h2>Cultural values</h2>
+  <div class="dsub">Personality tells us about a person. To explain a whole society, we need a different toolkit — starting with <b>Hofstede</b>.</div>
+</section>
+
+<!-- 38 CULTURE DEFINED -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Definition <span class="lg">· 9.5</span></div>
+  <h2 class="stitle">Culture</h2>
+  <div class="def"><span class="term">Culture</span> — the shared values, beliefs, motives, identities, and interpretations that come from the common experiences of a society and pass across generations.</div>
+  <ul class="clean" style="margin-top:18px">
+    <li>Described as the “<b>collective programming of the mind</b>” that separates one society from another.</li>
+    <li>Those shared values shape both how our traits <b>develop</b> and how they’re <b>expressed</b>.</li>
+    <li>Acting in line with a culture’s values helps you <b>fit in</b>; going against them makes you <b>stand out</b>.</li>
+  </ul>
+</section>
+
+<!-- 39 CULTURES HAVE PERSONALITIES -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.5 <span class="lg">· 51-culture study</span></div>
+  <h2 class="stitle">Countries have “personalities,” too</h2>
+  <p class="body" style="margin-top:12px">Comparing Big Five profiles across 51 cultures, some societies value certain traits more than others:</p>
+  <ul class="clean" style="margin-top:12px">
+    <li>India tends to be more <b>conscientious</b> than Belgium; the Czech Republic more <b>agreeable</b> than Hong Kong.</li>
+    <li>Brazil trends more <b>neurotic</b> than China; Australia more <b>extraverted</b> than Russia; Denmark more <b>open</b> than Argentina.</li>
+    <li>The U.S. sits high on <b>extraversion and openness</b>, mid-pack on the rest.</li>
+  </ul>
+  <p class="small" style="margin-top:14px">This doesn’t mean everyone in a country is identical — just that cultures <b>place higher value</b> on certain traits.</p>
+</section>
+
+<!-- 40 HOFSTEDE -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.5 <span class="lg">· Table 9-3 · Geert Hofstede</span></div>
+  <h2 class="stitle">Five dimensions of cultural value</h2>
+  <p class="body" style="margin-top:8px">From 88,000 IBM employees across 72 countries — the most well-known taxonomy of cultural values:</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+    <div class="panel" style="flex:1 1 45%;padding:12px 16px"><h4>Individualism ↔ Collectivism</h4><div style="font-size:14.5px">Look after <b>yourself &amp; family</b>, or a broader <b>ingroup</b> you stay loyal to.</div></div>
+    <div class="panel" style="flex:1 1 45%;padding:12px 16px"><h4>Power distance</h4><div style="font-size:14.5px">Prefer power spread <b>evenly</b>, or accept it’s distributed <b>unequally</b>.</div></div>
+    <div class="panel" style="flex:1 1 45%;padding:12px 16px"><h4>Uncertainty avoidance</h4><div style="font-size:14.5px">Tolerate ambiguity, or feel <b>threatened</b> by it and lean on rules.</div></div>
+    <div class="panel" style="flex:1 1 45%;padding:12px 16px"><h4>Masculinity ↔ Femininity</h4><div style="font-size:14.5px">Value <b>assertiveness &amp; money</b>, or <b>caring &amp; quality of life</b>.</div></div>
+    <div class="panel" style="flex:1 1 45%;padding:12px 16px"><h4>Short- ↔ Long-term orientation</h4><div style="font-size:14.5px">Honor <b>tradition &amp; the present</b>, or <b>persistence, thrift &amp; the future</b>.</div></div>
+    <div class="panel" style="flex:1 1 45%;padding:12px 16px;background:var(--pale)"><h4>Try it next ▶</h4><div style="font-size:14.5px">Compare any two countries on all five dimensions.</div></div>
+  </div>
+</section>
+
+<!-- 41 TOOL: HOFSTEDE -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 9 of 11 · maps to 9.5</div>
+  <h2 class="stitle">Compare two cultures</h2>
+  <p class="howto">How to use: <b>pick a country in each dropdown</b>. The bars line up all five Hofstede dimensions so you can see where the two cultures differ most. Index scores (0–100) are illustrative of Hofstede’s research.</p>
+  <div class="toolarea" id="tool-hofstede"></div>
+</section>
+
+<!-- 42 PROJECT GLOBE -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.5 <span class="lg">· Project GLOBE</span></div>
+  <h2 class="stitle">A newer, more detailed picture</h2>
+  <p class="body" style="margin-top:8px">170 researchers, 62 cultures, 17,300 managers. GLOBE identified <b>nine</b> dimensions — some replicate Hofstede (power distance, uncertainty avoidance), and it split collectivism into <b>institutional</b> and <b>ingroup</b>.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+    <div class="panel" style="flex:1 1 30%;padding:12px"><h4>Gender egalitarianism</h4><div class="small">High: Nordic/E. Europe · Low: Middle East</div></div>
+    <div class="panel" style="flex:1 1 30%;padding:12px"><h4>Assertiveness</h4><div class="small">High: Germanic/E. Europe · Low: Nordic</div></div>
+    <div class="panel" style="flex:1 1 30%;padding:12px"><h4>Future orientation</h4><div class="small">High: Germanic/Nordic · Low: Middle East</div></div>
+    <div class="panel" style="flex:1 1 30%;padding:12px"><h4>Performance orientation</h4><div class="small">High: Anglo/Confucian Asia · Low: Latin Am.</div></div>
+    <div class="panel" style="flex:1 1 30%;padding:12px"><h4>Humane orientation</h4><div class="small">High: S. Asia/sub-Saharan · Low: Latin Eur.</div></div>
+    <div class="panel" style="flex:1 1 30%;padding:12px;background:var(--pale)"><h4>The Anglo cluster</h4><div class="small">Incl. the U.S. — scores <b>middle</b> on most values.</div></div>
+  </div>
+</section>
+
+<!-- 43 ETHNOCENTRISM -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.5 <span class="lg">· the risk of ignoring culture</span></div>
+  <h2 class="stitle">Why cultural awareness matters at work</h2>
+  <div class="def"><span class="term">Ethnocentrism</span> — a tendency to view your own culture’s values as “right” and other cultures’ values as “wrong.”</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>Cross-cultural research leans most on <b>individualism–collectivism</b> — the deepest way to differentiate cultures. Collectivists show higher task and citizenship behavior in teams and prefer <b>group-wide rewards</b>.</li>
+    <li>Missing these differences can wreck <b>multinational</b> teams — affecting reactions to change, conflict styles, negotiation, and reward preferences.</li>
+    <li>The <b>multicultural personality questionnaire</b> flags who will thrive abroad: cultural empathy, open-mindedness, emotional stability, social initiative, flexibility.</li>
+  </ul>
+</section>
+
+<!-- 44 DIVIDER 9.6 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.6</div>
+  <h2>How much does it matter?</h2>
+  <div class="dsub">Follow one trait — conscientiousness — straight to the two outcomes: <b>performance</b> and <b>commitment</b>.</div>
+</section>
+
+<!-- 45 CONSCIENTIOUSNESS OUTCOMES -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.6 <span class="lg">· Figure 9-8</span></div>
+  <h2 class="stitle">Conscientiousness → performance &amp; commitment</h2>
+  <div class="two" style="margin-top:20px">
+    <div class="panel"><h4>Effect on job performance <span style="color:var(--gold)">(moderate +)</span></h4>
+      <ul class="clean" style="margin-top:6px"><li style="font-size:16px;margin-bottom:8px">Highest effect on <b>task performance</b> of any Big Five — via stronger <b>motivation</b> and goal commitment.</li><li style="font-size:16px;margin-bottom:0">More <b>citizenship</b>, less <b>counterproductive</b> behavior.</li></ul></div>
+    <div class="panel"><h4>Effect on commitment <span style="color:var(--gold)">(moderate +)</span></h4>
+      <ul class="clean" style="margin-top:6px"><li style="font-size:16px;margin-bottom:8px">Higher <b>affective</b> and <b>normative</b> commitment; persevering people persist in — and stay with — the organization.</li><li style="font-size:16px;margin-bottom:0">No effect on <b>continuance</b> commitment.</li></ul></div>
+  </div>
+  <p class="lead" style="font-size:19px;margin-top:22px;color:var(--muted)">Conscientious people are punctual, attend well, and follow through — so they’re simply <b>available</b> to go the extra mile.</p>
+</section>
+
+<!-- 46 SITUATIONAL STRENGTH -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.6 <span class="lg">· when personality matters most</span></div>
+  <h2 class="stitle">Two multipliers of personality</h2>
+  <div class="two" style="margin-top:16px">
+    <div>
+      <div class="def" style="margin-top:0"><span class="term">Typical vs Maximum performance.</span> Conscientiousness drives <b>typical</b> performance — routine, everyday tasks. Ability drives <b>maximum</b> performance — brief, all-out moments.</div>
+      <div class="def" style="border-color:#4B8FD1;background:#eef5fb"><span class="term">Situational strength.</span> “Strong” situations give clear cues and rules, muting individual differences. Personality matters <b>more in weak situations</b>.</div>
+    </div>
+    <div>
+      <div class="def" style="border-color:#546E8C;background:#f0f3f7"><span class="term">Trait activation.</span> Some situations provide cues that <b>trigger</b> a trait — a cry for help activates empathy. Personality predicts behavior best when the situation supplies the <b>relevant cue</b>.</div>
+      <div class="panel" style="background:var(--pale)"><h4>Takeaway</h4><div style="font-size:16.5px;line-height:1.45">Personality isn’t always loud — but in weak, cue-rich situations, it’s the strongest predictor you have.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 47 DIVIDER 9.7 -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">LEARNING GOAL 9.7</div>
+  <h2>Do personality tests<br>actually work?</h2>
+  <div class="dsub">If traits predict performance, can we <b>measure</b> them at hiring? And what about lying?</div>
+</section>
+
+<!-- 48 TESTS IN HIRING -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.7 <span class="lg">· interviews vs tests</span></div>
+  <h2 class="stitle">Interviews miss the two traits that matter most</h2>
+  <p class="body" style="margin-top:10px">When was the last time you acted careless, sloppy, or moody in an interview? People manage impressions — and prep courses coach the very traits employers want.</p>
+  <ul class="clean" style="margin-top:12px">
+    <li>Experienced interviewers can gauge <b>extraversion, agreeableness, and openness</b> fairly well…</li>
+    <li>…but only <b>weakly</b> read <b>conscientiousness and neuroticism</b> — precisely the two most tied to performance.</li>
+    <li>So more firms turn to <b>paper-and-pencil personality tests</b>. About a third of <i>Fortune</i> 1000 firms use or plan to use them.</li>
+  </ul>
+</section>
+
+<!-- 49 KRONOS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.7 <span class="lg">· the Kronos kiosk test</span></div>
+  <h2 class="stitle">Green light, yellow light, red light</h2>
+  <p class="body" style="margin-top:8px">Apply for an hourly job at Best Buy, Target, Marriott, CVS, or Albertsons and you may take a 50-question test at a kiosk. Sample items clearly tap the Big Five:</p>
+  <ul class="clean" style="margin-top:12px">
+    <li>“You do things carefully so you don’t make mistakes.” → <b>high conscientiousness</b></li>
+    <li>“You can easily cheer up and forget a problem.” → <b>low neuroticism</b></li>
+    <li>“You’d rather blend into the crowd than stand out.” → <b>low extraversion</b></li>
+  </ul>
+  <p class="body" style="margin-top:12px">Ten minutes later the manager gets a light: <b style="color:var(--good)">green</b> = auto interview, <b style="color:var(--warn)">yellow</b> = manager’s discretion, <b style="color:var(--bad)">red</b> = excused. Try it next. ▶</p>
+</section>
+
+<!-- 50 TOOL: KRONOS -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 10 of 11 · maps to 9.7</div>
+  <h2 class="stitle">Take the hiring test</h2>
+  <p class="howto">How to use: answer each statement on the <b>Strongly Disagree → Strongly Agree</b> scale, then press <b>Submit application</b>. You’ll get a green, yellow, or red light — just like a real applicant. Reset and try a different “persona.”</p>
+  <div class="toolarea" id="tool-kronos"></div>
+</section>
+
+<!-- 51 INTEGRITY TESTS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.7 <span class="lg">· Table 9-5 · integrity tests</span></div>
+  <h2 class="stitle">Integrity (“honesty”) tests</h2>
+  <div class="def"><span class="term">Integrity tests</span> — personality tests focused on a predisposition toward theft and other counterproductive behavior. They arose after Congress banned polygraphs for hiring.</div>
+  <div class="two" style="margin-top:16px">
+    <div class="panel"><h4>Clear purpose</h4><div style="font-size:15.5px;line-height:1.45">Ask directly about dishonesty:<br>“Would you say most people lie on their résumé?”<br>“At what dollar value would theft become fireable?”</div></div>
+    <div class="panel"><h4>Veiled purpose</h4><div style="font-size:15.5px;line-height:1.45">Assess related traits without mentioning honesty:<br>“I rarely do things impulsively.”<br>“I’m someone who follows the rules.”</div></div>
+  </div>
+  <p class="small" style="margin-top:14px">Most blend <b>high conscientiousness, high agreeableness, and low neuroticism</b>, plus an honesty/humility factor — and predict job performance even better than conscientiousness alone.</p>
+</section>
+
+<!-- 52 FAKING -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.7 <span class="lg">· Figure 9-9</span></div>
+  <h2 class="stitle">But won’t everyone just fake it?</h2>
+  <div class="def" style="border-color:#4B8FD1;background:#eef5fb"><span class="term">Faking</span> — exaggerating your answers on a personality test in a socially desirable direction.</div>
+  <ul class="clean" style="margin-top:16px">
+    <li>Research says <b>virtually everyone</b> fakes a little — allowing answers “a grain of truth,” then nudging them upward.</li>
+    <li>Dishonest people fake only <b>slightly more</b> — they tend to see their behavior as perfectly normal.</li>
+    <li>Here’s the surprise: because everyone shifts by a similar amount, faking <b>barely changes</b> the test’s correlation with real behavior. See it for yourself. ▶</li>
+  </ul>
+</section>
+
+<!-- 53 TOOL: FAKING -->
+<section class="slide tool-slide">
+  <div class="spine"></div>
+  <div class="eyebrow"><span class="live"><span class="dot"></span>Live Tool</span> · 11 of 11 · maps to 9.7</div>
+  <h2 class="stitle">Does faking break the test?</h2>
+  <p class="howto">How to use: <b>drag the “amount of faking” slider</b>. Every applicant’s score slides toward “honest,” but watch the correlation at the bottom — it stays almost the same. That’s why the test still works. Based on Figure 9-9.</p>
+  <div class="toolarea" id="tool-faking"></div>
+</section>
+
+<!-- 54 DO TESTS WORK -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">9.7 <span class="lg">· the verdict</span></div>
+  <h2 class="stitle">So — are they useful?</h2>
+  <p class="body" style="margin-top:10px">Faking doesn’t alter the <b>rank order</b> from most to least honest, so the test still predicts counterproductive behavior. A meta-analysis of 443 studies (500,000+ employees) links integrity scores to <b>less theft</b>.</p>
+  <div class="panel" style="margin-top:20px;background:var(--pale)">
+    <div style="font-size:19px;line-height:1.5">Personnel-selection experts agree: <b>personality and integrity tests are among the most useful hiring tools</b> — more useful than the typical interview. The only thing more predictive is an <b>ability test</b> (Chapter 10).</div>
+  </div>
+  <p class="small" style="margin-top:16px">One caution: the industry isn’t regulated, so start with tests <b>validated in scientific journals</b> (e.g., NEO-FFI, Hogan, BFI).</p>
+</section>
+
+<!-- 55 DIVIDER WRAP -->
+<section class="slide divider">
+  <div class="spine"></div>
+  <div class="dnum">WRAP-UP</div>
+  <h2>Takeaways &amp; key terms</h2>
+  <div class="dsub">Seven answers, one chapter — and eleven tools you just ran.</div>
+</section>
+
+<!-- 56 TAKEAWAYS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Summary <span class="lg">· 9.1–9.7</span></div>
+  <h2 class="stitle">The whole chapter on one screen</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:16px">
+    <div class="panel" style="flex:1 1 47%;padding:12px 15px"><h4>9.1</h4><div style="font-size:14.5px;line-height:1.4">Personality = what people are like; cultural values = shared beliefs that shape trait expression.</div></div>
+    <div class="panel" style="flex:1 1 47%;padding:12px 15px"><h4>9.2</h4><div style="font-size:14.5px;line-height:1.4">The Big Five — <b>CANOE</b>: Conscientiousness, Agreeableness, Neuroticism, Openness, Extraversion.</div></div>
+    <div class="panel" style="flex:1 1 47%;padding:12px 15px"><h4>9.3</h4><div style="font-size:14.5px;line-height:1.4">~35–45% of variation is genetic; traits change, but only gradually over years.</div></div>
+    <div class="panel" style="flex:1 1 47%;padding:12px 15px"><h4>9.4</h4><div style="font-size:14.5px;line-height:1.4">Other lenses: <b>MBTI</b> (team-building) and Holland’s <b>RIASEC</b> interests.</div></div>
+    <div class="panel" style="flex:1 1 47%;padding:12px 15px"><h4>9.5</h4><div style="font-size:14.5px;line-height:1.4">Hofstede’s 5 dimensions; Project GLOBE adds 5 more. Watch for ethnocentrism.</div></div>
+    <div class="panel" style="flex:1 1 47%;padding:12px 15px"><h4>9.6</h4><div style="font-size:14.5px;line-height:1.4">Conscientiousness has moderate + effects on both performance and commitment.</div></div>
+    <div class="panel" style="flex:1 1 97%;padding:12px 15px;background:var(--pale)"><h4>9.7</h4><div style="font-size:14.5px;line-height:1.4">Personality &amp; integrity tests are useful for hiring; faking doesn’t destroy their validity.</div></div>
+  </div>
+</section>
+
+<!-- 57 KEY TERMS -->
+<section class="slide">
+  <div class="spine"></div>
+  <div class="eyebrow">Glossary <span class="lg">· key terms from Chapter 9</span></div>
+  <h2 class="stitle">Terms to keep</h2>
+  <div style="columns:3;column-gap:24px;margin-top:16px;font-size:13.5px;line-height:1.5">
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Personality</b> — patterns of thought, emotion, behavior.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Traits</b> — recurring trends in responses.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Cultural values</b> — shared beliefs about ideal conduct.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Big Five</b> — C, A, N, O, E.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Accomplishment striving</b> — drive to finish tasks.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Communion striving</b> — drive for acceptance.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Status striving</b> — drive for power/influence.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Zero acquaintance</b> — two people just met.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Positive affectivity</b> — tendency toward pleasant moods.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Negative affectivity</b> — tendency toward unpleasant moods.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Differential exposure / reactivity</b> — appraising more stress / coping less.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Locus of control</b> — internal vs external attribution.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">MBTI</b> — 16-type preference framework.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Interests / RIASEC</b> — six vocational types.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Culture</b> — shared values passed across generations.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Individualism–collectivism</b> — self vs ingroup.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Power distance</b> — acceptance of unequal power.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Uncertainty avoidance</b> — discomfort with ambiguity.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Project GLOBE</b> — 9-dimension culture study.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Ethnocentrism</b> — own culture = “right.”</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Typical / maximum performance</b> — routine vs peak.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Situational strength</b> — strong vs weak situations.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Trait activation</b> — cues that trigger a trait.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Integrity tests</b> — clear vs veiled purpose.</div>
+    <div style="break-inside:avoid;margin-bottom:8px"><b class="kw">Faking</b> — socially desirable exaggeration.</div>
+  </div>
+</section>
+
+<!-- 58 END -->
+<section class="slide title-slide">
+  <div class="eyebrow">MGMT 365 · Chapter 9 <span class="lg">· complete</span></div>
+  <h1 class="title" style="font-size:56px">You’ve run the<br>whole chapter.</h1>
+  <div class="sub">11 live tools · 7 learning goals · from the Big Five to Hofstede to hiring tests. Flip back anytime and hand the deck to anyone — every tool runs right here, no setup, no code.</div>
+  <div class="meta"><span>◂ ▸ arrow keys to navigate</span><span class="chip-tools">Thanks for exploring ▶</span></div>
+</section>
+
+  </div><!-- /stage -->
+</div><!-- /viewport -->
+
+<div id="hint">◂ ▸ or click to move</div>
+<div id="chrome">
+  <div class="bar">
+    <button id="prev" aria-label="Previous">‹</button>
+    <span id="counter"><b>1</b> / 59</span>
+    <button id="next" aria-label="Next">›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SVGNS="http://www.w3.org/2000/svg";
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+  function sv(t,a){var e=document.createElementNS(SVGNS,t);if(a)for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function pearson(xs,ys){var n=xs.length,sx=0,sy=0,sxy=0,sx2=0,sy2=0;for(var i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxy+=xs[i]*ys[i];sx2+=xs[i]*xs[i];sy2+=ys[i]*ys[i];}var num=n*sxy-sx*sy,den=Math.sqrt((n*sx2-sx*sx)*(n*sy2-sy*sy));return den===0?0:num/den;}
+
+  /* ---------- navigation ---------- */
+  var SLIDES=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N=SLIDES.length,cur=0;
+  var stage=document.getElementById('stage');
+  var prog=document.getElementById('prog');
+  var counter=document.getElementById('counter');
+  var hint=document.getElementById('hint');
+
+  function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1280,h/720);
+    stage.style.transform='scale('+s+')';
+    stage.style.left=Math.round((w-1280*s)/2)+'px';
+    stage.style.top=Math.round((h-720*s)/2)+'px';}
+  window.addEventListener('resize',fit);
+
+  function show(i){i=clamp(i,0,N-1);if(SLIDES[cur])SLIDES[cur].classList.remove('show');cur=i;SLIDES[cur].classList.add('show');
+    counter.innerHTML='<b>'+(cur+1)+'</b> / '+N;prog.style.width=(cur/(N-1)*100)+'%';
+    var sc=SLIDES[cur].querySelectorAll('.scrolly');for(var k=0;k<sc.length;k++)sc[k].scrollTop=0;
+    if(cur>0&&hint){hint.style.display='none';}}
+  function next(){show(cur+1);}function prev(){show(cur-1);}
+
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();next();});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();prev();});
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'){next();e.preventDefault();}
+    else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault();}
+    else if(k==='Home'){show(0);e.preventDefault();}
+    else if(k==='End'){show(N-1);e.preventDefault();}});
+  stage.addEventListener('click',function(e){
+    if(e.target.closest('button,input,select,label,.lk,.choicecard,.legend .li,.toolarea,[data-hex],[data-sector]'))return;
+    next();});
+
+  /* ---------- boot ---------- */
+  var booted=false;
+  function boot(){
+    if(booted)return;booted=true;fit();show(0);
+    var jobs=[buildTrait,buildBigFive,buildHerit,buildLife,buildMood,buildGripe,buildLocus,buildRiasec,buildHofstede,buildKronos,buildFaking];
+    for(var i=0;i<jobs.length;i++){try{jobs[i]();}catch(err){if(window.console)console.error('tool '+i,err);}}
+  }
+  document.addEventListener('DOMContentLoaded',boot);
+  window.addEventListener('load',boot);
+
+  /* ===== TOOL 1: TRAIT EXPLORER ===== */
+  function buildTrait(){
+    var host=document.getElementById('tool-trait');if(!host)return;
+    var TR=[
+     {k:'C',n:'Conscientiousness',c:'#00356B',hi:['dependable','organized','hardworking','disciplined'],lo:['easygoing','spontaneous','flexible','carefree'],d:['lets things slide and works in bursts','is organized enough without being rigid','plans everything and always follows through']},
+     {k:'A',n:'Agreeableness',c:'#12558C',hi:['warm','cooperative','trusting','kind'],lo:['blunt','competitive','skeptical','tough'],d:['speaks bluntly and puts results first','cooperates but will push back when needed','goes out of the way to keep everyone happy']},
+     {k:'N',n:'Neuroticism',c:'#4B8FD1',hi:['sensitive','anxious','reactive','self-critical'],lo:['calm','steady','relaxed','secure'],d:['stays cool under pressure','feels stress but manages it','worries often and reacts strongly to setbacks']},
+     {k:'O',n:'Openness',c:'#B98F16',hi:['curious','imaginative','inventive','abstract'],lo:['practical','conventional','concrete','routine'],d:['prefers the tried-and-true','is open to new ideas within reason','chases novelty and big abstract ideas']},
+     {k:'E',n:'Extraversion',c:'#546E8C',hi:['talkative','outgoing','assertive','energetic'],lo:['reserved','quiet','reflective','private'],d:['recharges alone and stays in the background','is sociable but needs downtime','thrives on people and takes the lead']}
+    ];
+    var left=el('div','shell');left.style.flex='1';
+    var lh=el('div',null,'<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:12px">Move the five dials</div>');
+    left.appendChild(lh);
+    var vals={};
+    TR.forEach(function(t){
+      vals[t.k]=50;
+      var row=el('div',null);row.style.margin='0 0 18px';
+      row.innerHTML='<div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px"><b style="color:'+t.c+'">'+t.n+'</b><span id="lv-'+t.k+'" style="font-family:var(--mono);font-size:12px;color:var(--muted)">Moderate</span></div>';
+      var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;inp.value=50;inp.id='sl-'+t.k;
+      inp.style.setProperty('--c',t.c);
+      row.appendChild(inp);
+      var sc=el('div',null,'<span style="font-family:var(--mono);font-size:10px;color:#9db3c7">low</span><span style="font-family:var(--mono);font-size:10px;color:#9db3c7;float:right">high</span>');
+      row.appendChild(sc);
+      left.appendChild(row);
+      inp.addEventListener('input',function(){vals[t.k]=+inp.value;render();});
+    });
+    var btns=el('div',null);btns.style.marginTop='6px';
+    var rnd=el('button','btn ghost','Randomize');rnd.style.marginRight='8px';
+    var rst=el('button','btn ghost','Reset to middle');
+    btns.appendChild(rnd);btns.appendChild(rst);left.appendChild(btns);
+
+    var right=el('div','shell');right.style.flex='1.05';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:10px">The person you built</div>';
+    var portrait=el('div',null);portrait.style.cssText='font-size:17px;line-height:1.6;color:var(--ink)';
+    right.appendChild(portrait);
+    var chipsT=el('div',null,'<div style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);margin:16px 0 8px;text-transform:uppercase">Traits that describe them</div>');
+    right.appendChild(chipsT);
+    var chips=el('div',null);chips.style.cssText='display:flex;flex-wrap:wrap;gap:7px';
+    right.appendChild(chips);
+
+    host.appendChild(left);host.appendChild(right);
+
+    function lvl(v){return v<34?0:(v>66?2:1);}
+    function render(){
+      var sentence='This person ',parts=[];
+      TR.forEach(function(t){var L=lvl(vals[t.k]);parts.push(t.d[L]);
+        document.getElementById('lv-'+t.k).textContent=(L===0?'Low':(L===2?'High':'Moderate'));
+        var f=(vals[t.k])/100;var fill='hsl('+(210)+', '+(20+f*40)+'%, '+(88-f*8)+'%)';});
+      portrait.innerHTML=sentence+'<b style="color:var(--yale)">'+parts[0]+'</b>, '+parts[1]+', '+parts[2]+', '+parts[3]+', and '+parts[4]+'.';
+      chips.innerHTML='';
+      TR.forEach(function(t){var L=lvl(vals[t.k]);var set=(L===2?t.hi:(L===0?t.lo:null));
+        if(set){set.forEach(function(w){var sp=el('span',null,w);sp.style.cssText='font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;color:#fff;background:'+t.c+';font-weight:600';chips.appendChild(sp);});}
+      });
+      if(chips.innerHTML===''){chips.innerHTML='<span style="color:var(--muted);font-size:14px">All five sit in the middle — a balanced, hard-to-pin-down profile. Push a dial toward an edge to see its trait words.</span>';}
+    }
+    rnd.addEventListener('click',function(){TR.forEach(function(t){var v=Math.floor(Math.random()*101);vals[t.k]=v;document.getElementById('sl-'+t.k).value=v;});render();});
+    rst.addEventListener('click',function(){TR.forEach(function(t){vals[t.k]=50;document.getElementById('sl-'+t.k).value=50;});render();});
+    render();
+  }
+
+  /* ===== TOOL 2: BIG FIVE ASSESSMENT ===== */
+  function buildBigFive(){
+    var host=document.getElementById('tool-bigfive');if(!host)return;
+    var ITEMS=[
+     {q:'I am the life of the party.',f:'E',r:false},
+     {q:'I sympathize with others\u2019 feelings.',f:'A',r:false},
+     {q:'I get chores done right away.',f:'C',r:false},
+     {q:'I have frequent mood swings.',f:'N',r:false},
+     {q:'I have a vivid imagination.',f:'O',r:false},
+     {q:'I don\u2019t talk a lot.',f:'E',r:true},
+     {q:'I am not interested in other people\u2019s problems.',f:'A',r:true},
+     {q:'I often forget to put things back in their proper place.',f:'C',r:true},
+     {q:'I am relaxed most of the time.',f:'N',r:true},
+     {q:'I am not interested in abstract ideas.',f:'O',r:true},
+     {q:'I talk to a lot of different people at parties.',f:'E',r:false},
+     {q:'I feel others\u2019 emotions.',f:'A',r:false},
+     {q:'I like order.',f:'C',r:false},
+     {q:'I get upset easily.',f:'N',r:false},
+     {q:'I have difficulty understanding abstract ideas.',f:'O',r:true},
+     {q:'I keep in the background.',f:'E',r:true},
+     {q:'I am not really interested in others.',f:'A',r:true},
+     {q:'I make a mess of things.',f:'C',r:true},
+     {q:'I seldom feel blue.',f:'N',r:true},
+     {q:'I do not have a good imagination.',f:'O',r:true}
+    ];
+    var FAC={C:{n:'Conscientiousness',c:'#00356B',norm:14},A:{n:'Agreeableness',c:'#12558C',norm:16},N:{n:'Neuroticism',c:'#4B8FD1',norm:10},O:{n:'Openness',c:'#B98F16',norm:15},E:{n:'Extraversion',c:'#546E8C',norm:13}};
+    var order=['C','A','N','O','E'];
+    var ans=new Array(20);
+    var left=el('div','shell scrolly');left.style.flex='1.15';left.style.maxHeight='100%';
+    var lab=el('div',null,'<div class="scale-h" style="position:sticky;top:0;background:#fff;padding-bottom:6px;z-index:2"><span>1 very inaccurate</span><span>3 neutral</span><span>5 very accurate</span></div>');
+    left.appendChild(lab);
+    ITEMS.forEach(function(it,idx){
+      var row=el('div',null);row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid #eef3f8';
+      var q=el('div','q',(idx+1)+'. '+it.q);q.style.flex='1';
+      var lk=el('div','likert');
+      for(var v=1;v<=5;v++){(function(v){var b=el('button','lk',v);b.addEventListener('click',function(){ans[idx]=v;var kids=lk.children;for(var j=0;j<kids.length;j++)kids[j].classList.remove('on');b.classList.add('on');render();});lk.appendChild(b);})(v);}
+      row.appendChild(q);row.appendChild(lk);left.appendChild(row);
+    });
+
+    var right=el('div','shell');right.style.flex='1';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase">Your profile · CANOE</div><div id="bf-cnt" style="font-family:var(--mono);font-size:12px;color:var(--muted)">0 / 20 answered</div></div>';
+    var bars=el('div',null);bars.style.marginTop='14px';
+    order.forEach(function(k){var f=FAC[k];
+      var row=el('div','barrow');
+      row.innerHTML='<div class="bl"><span class="nm">'+f.n+'</span><span class="vv" id="bfv-'+k+'">\u2013</span></div>';
+      var tr=el('div','track');var fl=el('div','fill');fl.id='bff-'+k;fl.style.background=f.c;
+      var nm=el('div','norm');nm.style.left=((f.norm-4)/16*100)+'%';
+      tr.appendChild(fl);tr.appendChild(nm);row.appendChild(tr);bars.appendChild(row);
+    });
+    right.appendChild(bars);
+    var interp=el('div','readout');interp.style.marginTop='6px';interp.id='bf-interp';
+    interp.innerHTML='Answer all 20 statements and a plain-English read of your profile appears here. The gold line on each bar is the class norm.';
+    right.appendChild(interp);
+    var rb=el('button','btn ghost','Start over');rb.style.marginTop='12px';right.appendChild(rb);
+
+    host.appendChild(left);host.appendChild(right);
+
+    function score(k){var s=0;ITEMS.forEach(function(it,i){if(it.f!==k)return;var v=(ans[i]==null)?3:ans[i];s+=it.r?(6-v):v;});return s;}
+    function count(){var c=0;for(var i=0;i<20;i++)if(ans[i]!=null)c++;return c;}
+    function render(){
+      var c=count();document.getElementById('bf-cnt').textContent=c+' / 20 answered';
+      order.forEach(function(k){var s=score(k);document.getElementById('bfv-'+k).textContent=s+' / 20';
+        document.getElementById('bff-'+k).style.width=clamp((s-4)/16*100,0,100)+'%';});
+      if(c===20){
+        var html='<b>Read of your profile:</b> ';var frag=[];
+        order.forEach(function(k){var s=score(k),d=s-FAC[k].norm,word=(d>=2?'above':(d<=-2?'below':'near'));
+          frag.push(FAC[k].n.split(' ')[0]+' '+word+' norm');});
+        interp.innerHTML=html+frag.join(' · ')+'. <br><span style="color:var(--muted)">High C predicts strong task performance; low N (calm) helps almost everywhere; the rest depend on the job.</span>';
+      }else{
+        interp.innerHTML='Answer all 20 statements and a plain-English read of your profile appears here. The gold line on each bar is the class norm.';
+      }
+    }
+    rb.addEventListener('click',function(){for(var i=0;i<20;i++)ans[i]=null;var ls=left.querySelectorAll('.lk');for(var j=0;j<ls.length;j++)ls[j].classList.remove('on');render();});
+    render();
+  }
+
+  /* ===== TOOL 3: HERITABILITY ===== */
+  function buildHerit(){
+    var host=document.getElementById('tool-herit');if(!host)return;
+    var D=[
+     {k:'E',n:'Extraversion',g:49,c:'#546E8C',note:'Extraversion has the strongest genetic signal of the Big Five. Identical twins raised in different homes still end up with strikingly similar levels of sociability.'},
+     {k:'O',n:'Openness',g:45,c:'#B98F16',note:'Openness is highly heritable and, along with extraversion, one of the most stable traits across life — which is why both barely drift after early adulthood.'},
+     {k:'N',n:'Neuroticism',g:41,c:'#4B8FD1',note:'A large share of neuroticism is inherited, which helps explain why some people are dispositionally more reactive to stress from an early age.'},
+     {k:'C',n:'Conscientiousness',g:38,c:'#00356B',note:'Conscientiousness is meaningfully genetic, but its lower share leaves more room for environment — and indeed it rises steadily as people age.'},
+     {k:'A',n:'Agreeableness',g:35,c:'#12558C',note:'Agreeableness shows the smallest genetic share of the Big Five, so upbringing and experience play the largest relative role here.'}
+    ];
+    var mode='g'; // g=genes, e=environment
+    var left=el('div','shell');left.style.flex='1.25';
+    var head=el('div',null);head.style.cssText='display:flex;align-items:center;justify-content:space-between;margin-bottom:14px';
+    head.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase">Share of the difference between people</div>';
+    var toggle=el('div',null);toggle.style.cssText='display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden';
+    var tg=el('button','btn','Genes');tg.style.cssText='border-radius:0;padding:8px 16px;font-size:14px';
+    var te=el('button','btn ghost','Environment');te.style.cssText='border-radius:0;padding:8px 16px;font-size:14px;border:0';
+    toggle.appendChild(tg);toggle.appendChild(te);head.appendChild(toggle);left.appendChild(head);
+    var barsWrap=el('div',null);
+    D.forEach(function(d){
+      var row=el('div','barrow');row.style.cursor='pointer';row.setAttribute('data-k',d.k);
+      row.innerHTML='<div class="bl"><span class="nm">'+d.n+'</span><span class="vv" id="hv-'+d.k+'"></span></div>';
+      var tr=el('div','track');tr.style.height='26px';var fl=el('div','fill');fl.id='hf-'+d.k;fl.style.background=d.c;
+      tr.appendChild(fl);row.appendChild(tr);barsWrap.appendChild(row);
+      row.addEventListener('click',function(){select(d.k);});
+    });
+    left.appendChild(barsWrap);
+    var right=el('div','shell');right.style.flex='.85';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:10px">What this means</div>';
+    var note=el('div',null);note.id='h-note';note.style.cssText='font-size:16px;line-height:1.55;color:var(--ink)';
+    note.innerHTML='Tap any bar to read about it. Overall, twin and longitudinal studies put roughly <b>35\u201345%</b> of personality variation down to genes \u2014 the rest is environment and experience.';
+    right.appendChild(note);
+    var foot=el('div','readout');foot.style.marginTop='16px';foot.innerHTML='<b>Remember:</b> \u201cheritable\u201d means part of the <i>difference between people</i> is genetic \u2014 not that your personality is locked in.';
+    right.appendChild(foot);
+    host.appendChild(left);host.appendChild(right);
+
+    function draw(){D.forEach(function(d){var val=(mode==='g')?d.g:(100-d.g);
+      document.getElementById('hf-'+d.k).style.width=val+'%';
+      document.getElementById('hv-'+d.k).textContent=val+'% '+(mode==='g'?'genes':'environment');});}
+    function select(k){var d=null;for(var i=0;i<D.length;i++)if(D[i].k===k)d=D[i];
+      var v=(mode==='g')?d.g:(100-d.g);
+      note.innerHTML='<b>'+d.n+' \u2014 '+v+'% '+(mode==='g'?'genes':'environment')+'.</b> '+d.note;}
+    tg.addEventListener('click',function(){mode='g';tg.className='btn';te.className='btn ghost';te.style.border='0';draw();note.innerHTML='Now showing the <b>genetic</b> share. Tap a bar to learn more.';});
+    te.addEventListener('click',function(){mode='e';te.className='btn';tg.className='btn ghost';tg.style.border='0';draw();note.innerHTML='Now showing the <b>environment</b> share (100% minus genes). Tap a bar to learn more.';});
+    draw();
+  }
+
+  /* ===== TOOL 4: LIFESPAN CHANGE ===== */
+  function buildLife(){
+    var host=document.getElementById('tool-life');if(!host)return;
+    var AGES=['10\u201318','18\u201322','22\u201330','30\u201340','40\u201350','50\u201360','60\u201370'];
+    var S=[
+     {k:'C',n:'Conscientiousness',c:'#00356B',v:[0,.15,.30,.45,.52,.72,.95]},
+     {k:'A',n:'Agreeableness',c:'#12558C',v:[.05,.10,.20,.28,.35,.55,.60]},
+     {k:'N',n:'Neuroticism',c:'#4B8FD1',v:[.10,-.10,-.35,-.60,-.78,-.88,-.92]},
+     {k:'O',n:'Openness',c:'#B98F16',v:[.10,.55,.55,.60,.58,.55,.50]},
+     {k:'E',n:'Extraversion',c:'#546E8C',v:[.10,.15,.05,0,0,-.02,-.10]}
+    ];
+    var vis={C:1,A:1,N:1,O:1,E:1};
+    var left=el('div','shell');left.style.flex='1';
+    var W=880,H=430,ml=52,mr=22,mt=22,mb=46,pw=W-ml-mr,ph=H-mt-mb;
+    function X(i){return ml+i*(pw/6);}
+    function Y(v){return mt+(1-((v+1)/2))*ph;}
+    var svg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%'});
+    // grid + y labels
+    [-1,-.5,0,.5,1].forEach(function(g){var y=Y(g);
+      svg.appendChild(sv('line',{x1:ml,y1:y,x2:W-mr,y2:y,stroke:(g===0?'#9db3c7':'#e7eef5'),'stroke-width':(g===0?1.4:1)}));
+      var tx=sv('text',{x:ml-8,y:y+4,'text-anchor':'end','font-size':11,fill:'#7a8ea1','font-family':'ui-monospace,monospace'});tx.textContent=(g>0?'+':'')+g;svg.appendChild(tx);});
+    // x labels
+    AGES.forEach(function(a,i){var tx=sv('text',{x:X(i),y:H-mb+20,'text-anchor':'middle','font-size':11,fill:'#5d7183','font-family':'ui-monospace,monospace'});tx.textContent=a;svg.appendChild(tx);});
+    var yl=sv('text',{x:14,y:mt+ph/2,'text-anchor':'middle','font-size':11,fill:'#5d7183','font-family':'ui-monospace,monospace',transform:'rotate(-90 14 '+(mt+ph/2)+')'});yl.textContent='Std. mean change';svg.appendChild(yl);
+    var xl=sv('text',{x:ml+pw/2,y:H-6,'text-anchor':'middle','font-size':11,fill:'#5d7183','font-family':'ui-monospace,monospace'});xl.textContent='Age range';svg.appendChild(xl);
+    // series
+    var groups={};
+    S.forEach(function(s){var g=sv('g',{'data-k':s.k});var pts=s.v.map(function(v,i){return X(i)+','+Y(v);}).join(' ');
+      var pl=sv('polyline',{points:pts,fill:'none',stroke:s.c,'stroke-width':3.2,'stroke-linejoin':'round','stroke-linecap':'round'});g.appendChild(pl);
+      s.v.forEach(function(v,i){g.appendChild(sv('circle',{cx:X(i),cy:Y(v),r:4.2,fill:'#fff',stroke:s.c,'stroke-width':2.4}));});
+      svg.appendChild(g);groups[s.k]=g;});
+    left.appendChild(svg);
+    var right=el('div','shell');right.style.flex='.42';right.style.minWidth='200px';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:14px">Show / hide traits</div>';
+    var leg=el('div','legend');leg.style.flexDirection='column';leg.style.gap='11px';
+    S.forEach(function(s){var li=el('div','li');li.setAttribute('data-k',s.k);
+      li.innerHTML='<span class="sw" style="background:'+s.c+'"></span>'+s.n;
+      li.addEventListener('click',function(){vis[s.k]=!vis[s.k];li.classList.toggle('off',!vis[s.k]);groups[s.k].style.display=vis[s.k]?'':'none';});
+      leg.appendChild(li);});
+    right.appendChild(leg);
+    var note=el('div','readout');note.style.marginTop='18px';note.innerHTML='<b>Read the shapes:</b> conscientiousness &amp; agreeableness climb, neuroticism drops, and openness &amp; extraversion stay flat \u2014 the two most gene-driven traits.';
+    right.appendChild(note);
+    host.appendChild(left);host.appendChild(right);
+  }
+
+  /* ===== TOOL 5: MOOD CIRCUMPLEX ===== */
+  function buildMood(){
+    var host=document.getElementById('tool-mood');if(!host)return;
+    var SEC=[
+     {c:90,moods:['Surprised','Astonished','Aroused'],zone:'',fill:'#e9eff5',axis:'high activation'},
+     {c:45,moods:['Enthusiastic','Excited','Elated'],zone:'E',fill:'#d7ecdc',axis:'activated + pleasant'},
+     {c:0,moods:['Happy','Cheerful','Pleased'],zone:'',fill:'#eaf3ea',axis:'pleasant'},
+     {c:-45,moods:['Serene','Calm','Content'],zone:'',fill:'#eef4f0',axis:'deactivated + pleasant'},
+     {c:-90,moods:['Quiet','Still','Inactive'],zone:'',fill:'#eef1f4',axis:'low activation'},
+     {c:-135,moods:['Bored','Sluggish','Drowsy'],zone:'',fill:'#f3eef0',axis:'deactivated + unpleasant'},
+     {c:180,moods:['Grouchy','Sad','Blue'],zone:'',fill:'#f6ecec',axis:'unpleasant'},
+     {c:135,moods:['Hostile','Nervous','Annoyed'],zone:'N',fill:'#f4dede',axis:'activated + unpleasant'}
+    ];
+    var W=480,cx=240,cy=240,R=185;
+    var left=el('div','shell');left.style.flex='1';left.style.alignItems='center';left.style.justifyContent='center';
+    var svg=sv('svg',{viewBox:'0 0 '+W+' '+W,width:'100%'});
+    function P(ang,r){return [cx+r*Math.cos(ang*Math.PI/180),cy-r*Math.sin(ang*Math.PI/180)];}
+    function wedge(c){var a0=c-22.5,a1=c+22.5,p0=P(a0,R),p1=P(a1,R);
+      return 'M'+cx+','+cy+' L'+p0[0].toFixed(1)+','+p0[1].toFixed(1)+' A'+R+','+R+' 0 0 0 '+p1[0].toFixed(1)+','+p1[1].toFixed(1)+' Z';}
+    SEC.forEach(function(s,i){var path=sv('path',{d:wedge(s.c),fill:s.fill,stroke:'#fff','stroke-width':2,'data-sector':i,style:'cursor:pointer;transition:.15s'});
+      path.addEventListener('click',function(){select(i);});
+      svg.appendChild(path);s._el=path;
+      var lp=P(s.c,R*0.62);var t=sv('text',{x:lp[0],y:lp[1]+4,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#33495f','data-sector':i,style:'pointer-events:none'});t.textContent=s.moods[0];svg.appendChild(t);});
+    // zone badges
+    function badge(ang,txt,col){var p=P(ang,R*0.9);var g=sv('g',{style:'pointer-events:none'});}
+    svg.appendChild(sv('circle',{cx:cx,cy:cy,r:5,fill:'#00356B'}));
+    // axis labels
+    function axl(ang,txt){var p=P(ang,R+22);var t=sv('text',{x:p[0],y:p[1]+4,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#00356B','font-family':'ui-monospace,monospace'});t.textContent=txt;svg.appendChild(t);}
+    axl(90,'ACTIVATED');axl(-90,'DEACTIVATED');axl(0,'PLEASANT');axl(180,'UNPLEASANT');
+    left.appendChild(svg);
+    var right=el('div','shell');right.style.flex='.7';right.style.minWidth='230px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:12px">Click a slice</div>';
+    var out=el('div',null);out.id='mood-out';out.style.cssText='font-size:17px;line-height:1.55;min-height:120px';
+    out.innerHTML='The wheel maps every mood by two things: how <b>pleasant</b> it is (left\u2013right) and how <b>activated</b> it is (up\u2013down).<br><br>Two slices are highlighted \u2014 tap them to see why they matter for personality.';
+    right.appendChild(out);
+    var key=el('div',null);key.style.marginTop='14px';
+    key.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><span style="width:16px;height:16px;border-radius:4px;background:#d7ecdc;display:inline-block"></span><span style="font-size:13.5px"><b style="color:#1F8A4C">Extraversion</b> = positive affectivity</span></div><div style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:4px;background:#f4dede;display:inline-block"></span><span style="font-size:13.5px"><b style="color:#C0472B">Neuroticism</b> = negative affectivity</span></div>';
+    right.appendChild(key);
+    host.appendChild(left);host.appendChild(right);
+    function select(i){var s=SEC[i];SEC.forEach(function(o){o._el.setAttribute('stroke','#fff');o._el.setAttribute('stroke-width',2);});
+      s._el.setAttribute('stroke','#00356B');s._el.setAttribute('stroke-width',3.5);
+      var extra='';if(s.zone==='E')extra='<div style="margin-top:10px;padding:10px 12px;background:#e5f3ea;border-radius:10px;font-size:14.5px"><b style="color:#1F8A4C">This is the extravert\u2019s home turf.</b> A dispositional pull toward these upbeat, high-energy moods \u2014 <b>positive affectivity</b> \u2014 is why extraverts tend to be more satisfied at work and in life.</div>';
+      if(s.zone==='N')extra='<div style="margin-top:10px;padding:10px 12px;background:#f7e4e4;border-radius:10px;font-size:14.5px"><b style="color:#C0472B">This is the neurotic\u2019s home turf.</b> A pull toward these tense, unpleasant moods \u2014 <b>negative affectivity</b> \u2014 is why highly neurotic employees often report lower job satisfaction.</div>';
+      out.innerHTML='<div style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:4px">'+s.axis+'</div><div style="font-size:22px;font-weight:700;color:var(--yale-deep)">'+s.moods.join(' \u00b7 ')+'</div>'+extra;}
+  }
+
+  /* ===== TOOL 6: GRIPE INDEX ===== */
+  function buildGripe(){
+    var host=document.getElementById('tool-gripe');if(!host)return;
+    var ITEMS=['Your telephone number','8\u00bd \u00d7 11 paper','Popular music','Modern art','Your first name','Restaurant food','Public transportation','Telephone service','The way you were raised','Advertising','The way people drive','Local speed limits','Television programs','The people you know','Yourself','Your relaxation time','Local newspapers','Today\u2019s cars','The food you buy','Movies made today','The climate where you live','The high school you attended','The neighbors you have','The place you live','The city you live in'];
+    var ans=new Array(ITEMS.length);
+    var opts=[['Dissatisfied',1],['Neutral',2],['Satisfied',3]];
+    var left=el('div','shell scrolly');left.style.flex='1.15';left.style.maxHeight='100%';
+    left.innerHTML='<div style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;position:sticky;top:0;background:#fff;padding-bottom:6px">Rate your satisfaction with each ordinary thing</div>';
+    ITEMS.forEach(function(it,idx){var row=el('div',null);row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid #eef3f8';
+      var q=el('div','q',it);q.style.flex='1';q.style.fontSize='15px';
+      var grp=el('div',null);grp.style.cssText='display:flex;gap:5px';
+      opts.forEach(function(o){var b=el('button','lk',o[0][0]);b.title=o[0];b.style.width='auto';b.style.padding='0 9px';b.style.fontSize='11px';
+        b.addEventListener('click',function(){ans[idx]=o[1];var kids=grp.children;for(var j=0;j<kids.length;j++)kids[j].classList.remove('on');b.classList.add('on');render();});grp.appendChild(b);});
+      row.appendChild(q);row.appendChild(grp);left.appendChild(row);});
+    var right=el('div','shell');right.style.flex='.75';right.style.minWidth='240px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:8px">Your gripe score</div>';
+    var big=el('div',null);big.innerHTML='<span class="big-num" id="gr-num">50</span><span style="color:var(--muted);font-size:15px"> / 75</span>';right.appendChild(big);
+    var trk=el('div','track');trk.style.margin='12px 0';var fll=el('div','fill');fll.id='gr-fill';fll.style.background='linear-gradient(90deg,#C0472B,#C9A227,#1F8A4C)';fll.style.width='55.6%';
+    var mk=el('div','norm');mk.style.left=((50-25)/50*100)+'%';mk.style.background='#00356B';mk.querySelector;trk.appendChild(fll);trk.appendChild(mk);right.appendChild(trk);
+    var lab=el('div',null,'<div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#9db3c7"><span>25 all griping</span><span>50 line</span><span>75 all happy</span></div>');right.appendChild(lab);
+    var out=el('div','readout');out.id='gr-out';out.style.marginTop='14px';
+    out.innerHTML='None of these things has anything to do with your job \u2014 that\u2019s the point. A score <b>below 50</b> can signal <b>negative affectivity</b>: a tendency to feel unpleasant moods often. <span style="color:var(--muted)">(Unmarked items count as neutral.)</span>';
+    right.appendChild(out);
+    var rb=el('button','btn ghost','Start over');rb.style.marginTop='12px';right.appendChild(rb);
+    host.appendChild(left);host.appendChild(right);
+    function render(){var sum=0,a=0;for(var i=0;i<ITEMS.length;i++){sum+=(ans[i]==null?2:ans[i]);if(ans[i]!=null)a++;}
+      document.getElementById('gr-num').textContent=sum;document.getElementById('gr-fill').style.width=((sum-25)/50*100)+'%';
+      if(a===ITEMS.length){var msg=sum<50?'<b style="color:#C0472B">Below the line.</b> On this measure you tend to be <b>less satisfied</b> with everyday things than the typical respondent \u2014 a possible marker of negative affectivity.':(sum>58?'<b style="color:#1F8A4C">Well above the line.</b> You\u2019re broadly content with ordinary things \u2014 leaning toward positive affectivity.':'<b>Right around the line.</b> A pretty typical, balanced result.');
+        out.innerHTML=msg+' <span style="color:var(--muted)">(Or maybe you just need a new phone number.)</span>';}
+    }
+    rb.addEventListener('click',function(){for(var i=0;i<ITEMS.length;i++)ans[i]=null;var ls=left.querySelectorAll('.lk');for(var j=0;j<ls.length;j++)ls[j].classList.remove('on');
+      out.innerHTML='None of these things has anything to do with your job \u2014 that\u2019s the point. A score <b>below 50</b> can signal <b>negative affectivity</b>. <span style="color:var(--muted)">(Unmarked items count as neutral.)</span>';render();});
+    render();
+  }
+
+  /* ===== TOOL 7: LOCUS OF CONTROL ===== */
+  function buildLocus(){
+    var host=document.getElementById('tool-locus');if(!host)return;
+    // each pair: two beliefs; flag which side is internal. leftInternal alternates.
+    var PAIRS=[
+     {ext:'Many of the unhappy things in life are partly due to bad luck.',intn:'People\u2019s misfortunes result from the mistakes they make.',leftInternal:false},
+     {ext:'Getting a good job depends mainly on being in the right place at the right time.',intn:'Becoming a success is a matter of hard work; luck has little to do with it.',leftInternal:true},
+     {ext:'Exam questions are often so unrelated to coursework that studying is useless.',intn:'For a well-prepared student, there is rarely such a thing as an unfair test.',leftInternal:false},
+     {ext:'The world is run by the few people in power; the little guy can\u2019t do much.',intn:'The average citizen can influence government decisions.',leftInternal:true},
+     {ext:'There\u2019s little use trying hard to please people \u2014 if they like you, they like you.',intn:'People are lonely because they don\u2019t try to be friendly.',leftInternal:false}
+    ];
+    var picks=new Array(PAIRS.length); // stores 'int' or 'ext'
+    var left=el('div','shell scrolly');left.style.flex='1.35';left.style.maxHeight='100%';
+    left.innerHTML='<div style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:6px">Tap the belief closer to how you see the world</div>';
+    PAIRS.forEach(function(p,idx){
+      var row=el('div',null);row.style.cssText='display:flex;gap:12px;margin:0 0 14px';
+      var leftText=p.leftInternal?p.intn:p.ext, rightText=p.leftInternal?p.ext:p.intn;
+      var leftIsInt=p.leftInternal, rightIsInt=!p.leftInternal;
+      var cA=el('div','choicecard','<span class="lab">A</span>'+leftText);cA.style.flex='1';
+      var cB=el('div','choicecard','<span class="lab">B</span>'+rightText);cB.style.flex='1';
+      cA.addEventListener('click',function(){picks[idx]=leftIsInt?'int':'ext';cA.classList.add('sel');cB.classList.remove('sel');render();});
+      cB.addEventListener('click',function(){picks[idx]=rightIsInt?'int':'ext';cB.classList.add('sel');cA.classList.remove('sel');render();});
+      row.appendChild(cA);row.appendChild(cB);left.appendChild(row);
+    });
+    var right=el('div','shell');right.style.flex='.7';right.style.minWidth='230px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:12px">Where your locus sits</div>';
+    var meter=el('div',null);meter.style.cssText='height:26px;border-radius:8px;background:linear-gradient(90deg,#4B8FD1,#eef1f4,#00356B);position:relative;margin-bottom:6px';
+    var ptr=el('div',null);ptr.id='lo-ptr';ptr.style.cssText='position:absolute;top:-4px;bottom:-4px;width:4px;background:#C9A227;border-radius:2px;left:50%;transition:left .4s';
+    meter.appendChild(ptr);right.appendChild(meter);
+    right.appendChild(el('div',null,'<div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#7a8ea1"><span>External</span><span>Internal</span></div>'));
+    var out=el('div','readout');out.id='lo-out';out.style.marginTop='14px';
+    out.innerHTML='<b>Internal:</b> \u201cmy own behavior drives events.\u201d <b>External:</b> \u201cluck, chance, and fate drive events.\u201d Less-neurotic people tend to be more <b>internal</b> \u2014 and an internal locus links to higher satisfaction, performance, health, and pay.';
+    right.appendChild(out);
+    host.appendChild(left);host.appendChild(right);
+    function render(){var ni=0,a=0;for(var i=0;i<PAIRS.length;i++){if(picks[i]){a++;if(picks[i]==='int')ni++;}}
+      var frac=a?ni/a:0.5;ptr.style.left=(frac*100)+'%';
+      if(a===PAIRS.length){var word=ni>=4?'strongly internal':(ni===3?'leaning internal':(ni===2?'leaning external':'strongly external'));
+        var col=ni>=3?'#00356B':'#3f7dbb';
+        out.innerHTML='You chose <b>'+ni+' of 5</b> internal beliefs \u2014 a <b style="color:'+col+'">'+word+'</b> locus of control. '+(ni>=3?'You tend to credit outcomes to your own effort.':'You tend to attribute outcomes to luck, chance, or powerful others.');}
+    }
+    render();
+  }
+
+  /* ===== TOOL 8: RIASEC HEXAGON ===== */
+  function buildRiasec(){
+    var host=document.getElementById('tool-riasec');if(!host)return;
+    var T={
+     R:{n:'Realistic',ang:150,traits:'Frank, practical, determined, rugged',likes:'Hands-on, real-world, physical tasks',jobs:'Mechanic \u00b7 Engineer \u00b7 Electrician \u00b7 Pilot',dim:'Things + Data',c:'#00356B'},
+     I:{n:'Investigative',ang:210,traits:'Analytical, intellectual, reserved, scholarly',likes:'Abstract, theory-oriented problem solving',jobs:'Scientist \u00b7 Researcher \u00b7 Analyst \u00b7 Physician',dim:'Things + Ideas',c:'#12558C'},
+     A:{n:'Artistic',ang:270,traits:'Original, independent, impulsive, creative',likes:'Entertaining and creating with imagination',jobs:'Artist \u00b7 Writer \u00b7 Musician \u00b7 Designer',dim:'Ideas + People',c:'#B98F16'},
+     S:{n:'Social',ang:330,traits:'Helpful, inspiring, informative, empathic',likes:'Helping, serving, and teaching others',jobs:'Teacher \u00b7 Counselor \u00b7 Nurse \u00b7 Coach',dim:'People + Ideas',c:'#4B8FD1'},
+     E:{n:'Enterprising',ang:30,traits:'Energetic, sociable, ambitious, risk-taking',likes:'Persuading, leading, and out-performing',jobs:'Manager \u00b7 Salesperson \u00b7 Lawyer \u00b7 Executive',dim:'People + Data',c:'#546E8C'},
+     C:{n:'Conventional',ang:90,traits:'Careful, conservative, self-controlled, structured',likes:'Organizing, counting, and regulating',jobs:'Accountant \u00b7 Auditor \u00b7 Clerk \u00b7 Banker',dim:'Data + Things',c:'#7d94ab'}
+    };
+    var order=['R','I','A','S','E','C'];
+    var W=460,cx=230,cy=235,Rr=150;
+    var left=el('div','shell');left.style.flex='1';left.style.alignItems='center';left.style.justifyContent='center';
+    var svg=sv('svg',{viewBox:'0 0 '+W+' 470',width:'100%'});
+    function P(a,r){return [cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];}
+    // hexagon outline
+    var poly=order.map(function(k){var p=P(T[k].ang,Rr);return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
+    svg.appendChild(sv('polygon',{points:poly,fill:'#f4f8fc',stroke:'#cdddec','stroke-width':2}));
+    // axis labels
+    function axl(a,txt,r){var p=P(a,r);var t=sv('text',{x:p[0],y:p[1]+4,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#00356B','font-family':'ui-monospace,monospace'});t.textContent=txt;svg.appendChild(t);}
+    axl(90,'DATA',Rr+34);axl(270,'IDEAS',Rr+34);axl(150,'THINGS',Rr+40);axl(330,'PEOPLE',Rr+42);
+    // nodes
+    order.forEach(function(k){var t=T[k];var p=P(t.ang,Rr);
+      var g=sv('g',{'data-hex':k,style:'cursor:pointer'});
+      var circ=sv('circle',{cx:p[0],cy:p[1],r:30,fill:t.c,stroke:'#fff','stroke-width':3});g.appendChild(circ);t._c=circ;
+      var lt=sv('text',{x:p[0],y:p[1]+7,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#fff',style:'pointer-events:none'});lt.textContent=k;g.appendChild(lt);
+      var nm=sv('text',{x:p[0],y:p[1]+(t.ang<180&&t.ang>0?52:(t.ang===90?-40:52)),'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#33495f',style:'pointer-events:none'});
+      // place name outside the circle relative to center
+      var np=P(t.ang,Rr+ (t.ang===90? 0 : 0));
+      nm.setAttribute('x',p[0]);nm.setAttribute('y',p[1]+(p[1]<cy?-40:52));
+      nm.textContent=t.n;g.appendChild(nm);
+      g.addEventListener('click',function(){select(k);});svg.appendChild(g);});
+    left.appendChild(svg);
+    var right=el('div','shell');right.style.flex='.85';right.style.minWidth='250px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:10px">Tap a type</div>';
+    var out=el('div',null);out.id='ria-out';out.style.cssText='min-height:180px';
+    out.innerHTML='Six interest types, arranged so that <b>neighbors are similar</b> and <b>opposites are least alike</b>. Holland\u2019s premise: you\u2019ll be happier and stay longer in a job that <b>matches</b> your type. Tap any letter to explore.';
+    right.appendChild(out);
+    var foot=el('div','readout');foot.style.marginTop='14px';foot.innerHTML='The two axes: <b>Data \u2194 Ideas</b> and <b>People \u2194 Things</b>. Where a type sits tells you what it likes to work with.';
+    right.appendChild(foot);
+    host.appendChild(left);host.appendChild(right);
+    function select(k){var t=T[k];order.forEach(function(o){T[o]._c.setAttribute('stroke','#fff');T[o]._c.setAttribute('stroke-width',3);T[o]._c.setAttribute('r',30);});
+      t._c.setAttribute('stroke','#00356B');t._c.setAttribute('stroke-width',4);t._c.setAttribute('r',33);
+      out.innerHTML='<div style="font-size:24px;font-weight:800;color:'+t.c+'">'+k+' \u00b7 '+t.n+'</div>'+
+        '<div style="margin-top:10px;font-size:15.5px;line-height:1.5"><b>Likes:</b> '+t.likes+'</div>'+
+        '<div style="margin-top:6px;font-size:15.5px;line-height:1.5"><b>Tends to be:</b> '+t.traits+'</div>'+
+        '<div style="margin-top:6px;font-size:15.5px;line-height:1.5"><b>Sample careers:</b> '+t.jobs+'</div>'+
+        '<div style="margin-top:10px"><span class="tag" style="background:#eef4fb">Works with: '+t.dim+'</span></div>';}
+  }
+
+  /* ===== TOOL 9: HOFSTEDE COMPARISON ===== */
+  function buildHofstede(){
+    var host=document.getElementById('tool-hofstede');if(!host)return;
+    var DIMS=[['Individualism','collectivism \u2194 individualism'],['Power distance','equal \u2194 unequal power'],['Uncertainty avoidance','tolerant \u2194 rule-bound'],['Masculinity','caring \u2194 assertive'],['Long-term orientation','present \u2194 future focus']];
+    var C={
+     'United States':[91,40,46,62,26],'China':[20,80,30,66,87],'Japan':[46,54,92,95,88],
+     'Germany':[67,35,65,66,83],'Netherlands':[80,38,53,14,67],'France':[71,68,86,43,63],
+     'Russia':[39,93,95,36,81],'Indonesia':[14,78,48,46,62],'Brazil':[38,69,76,49,44],'India':[48,77,40,56,51]
+    };
+    var names=Object.keys(C);
+    var left=el('div','shell');left.style.flex='1.4';
+    var pickRow=el('div',null);pickRow.style.cssText='display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap';
+    function mkSel(id,def){var s=document.createElement('select');s.id=id;names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;if(n===def)o.selected=true;s.appendChild(o);});return s;}
+    var sA=mkSel('hof-a','United States'),sB=mkSel('hof-b','China');
+    pickRow.appendChild(el('span',null,'<span style="width:12px;height:12px;border-radius:3px;background:#00356B;display:inline-block;margin-right:6px"></span>'));
+    pickRow.appendChild(sA);
+    pickRow.appendChild(el('span',null,'<span style="color:var(--muted);font-weight:700;margin:0 4px">vs</span>'));
+    pickRow.appendChild(el('span',null,'<span style="width:12px;height:12px;border-radius:3px;background:#C9A227;display:inline-block;margin-right:6px"></span>'));
+    pickRow.appendChild(sB);
+    left.appendChild(pickRow);
+    var bars=el('div',null);left.appendChild(bars);
+    DIMS.forEach(function(d,i){var row=el('div',null);row.style.margin='0 0 14px';
+      row.innerHTML='<div style="display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:5px"><b style="color:var(--yale-deep)">'+d[0]+'</b><span style="font-family:var(--mono);font-size:11px;color:#9db3c7">'+d[1]+'</span></div>';
+      var trA=el('div','track');trA.style.height='17px';trA.style.marginBottom='4px';var flA=el('div','fill');flA.id='hof-a-'+i;flA.style.background='#00356B';trA.appendChild(flA);
+      var trB=el('div','track');trB.style.height='17px';var flB=el('div','fill');flB.id='hof-b-'+i;flB.style.background='#C9A227';trB.appendChild(flB);
+      row.appendChild(trA);row.appendChild(trB);bars.appendChild(row);});
+    var right=el('div','shell');right.style.flex='.7';right.style.minWidth='230px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:10px">Biggest gap</div>';
+    var out=el('div',null);out.id='hof-out';out.style.cssText='font-size:16px;line-height:1.55';right.appendChild(out);
+    var foot=el('div','readout');foot.style.marginTop='14px';foot.innerHTML='Higher bars = more of that value. Index scores (0\u2013100) illustrate Hofstede\u2019s research; use them to compare, not as exact truth.';right.appendChild(foot);
+    host.appendChild(left);host.appendChild(right);
+    function render(){var a=C[sA.value],b=C[sB.value];var maxGap=-1,gi=0;
+      for(var i=0;i<5;i++){document.getElementById('hof-a-'+i).style.width=a[i]+'%';document.getElementById('hof-b-'+i).style.width=b[i]+'%';
+        var g=Math.abs(a[i]-b[i]);if(g>maxGap){maxGap=g;gi=i;}}
+      var hi=a[gi]>b[gi]?sA.value:sB.value,lo=a[gi]>b[gi]?sB.value:sA.value;
+      out.innerHTML='The two cultures differ most on <b>'+DIMS[gi][0]+'</b> (a gap of <b>'+maxGap+'</b> points). <b>'+hi+'</b> scores much higher than <b>'+lo+'</b> here \u2014 the kind of difference that shapes how the two would negotiate, run meetings, and reward people.';}
+    sA.addEventListener('change',render);sB.addEventListener('change',render);render();
+  }
+
+  /* ===== TOOL 10: KRONOS HIRING SIMULATOR ===== */
+  function buildKronos(){
+    var host=document.getElementById('tool-kronos');if(!host)return;
+    var S=[
+     {q:'You do things carefully so you don\u2019t make mistakes.',good:'agree',tr:'Conscientiousness'},
+     {q:'You keep every promise you make.',good:'agree',tr:'Dependability'},
+     {q:'You stay calm and can shrug off a problem quickly.',good:'agree',tr:'Low neuroticism'},
+     {q:'You are a warm, friendly person with customers.',good:'agree',tr:'Agreeableness'},
+     {q:'You often feel irritable or in a bad mood at work.',good:'disagree',tr:'Low neuroticism'},
+     {q:'You lose patience with difficult people and let them know it.',good:'disagree',tr:'Agreeableness'},
+     {q:'You follow the rules even when no one is watching.',good:'agree',tr:'Integrity'}
+    ];
+    var opts=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+    var ans=new Array(S.length);
+    var left=el('div','shell scrolly');left.style.flex='1.3';left.style.maxHeight='100%';
+    left.innerHTML='<div style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;position:sticky;top:0;background:#fff;padding-bottom:6px">Kronos kiosk \u00b7 answer honestly (or don\u2019t\u2026)</div>';
+    S.forEach(function(s,idx){var row=el('div',null);row.style.cssText='padding:9px 2px;border-bottom:1px solid #eef3f8';
+      row.appendChild(el('div','q',(idx+1)+'. '+s.q));
+      var grp=el('div',null);grp.style.cssText='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap';
+      opts.forEach(function(o,v){var b=el('button','lk',(v+1));b.title=o;b.style.width='auto';b.style.padding='6px 10px';b.style.fontSize='11px';b.innerHTML='<span style="font-size:9px;display:block;color:inherit;opacity:.8">'+o.split(' ')[0]+'</span>';
+        b.addEventListener('click',function(){ans[idx]=v+1;var kids=grp.children;for(var j=0;j<kids.length;j++)kids[j].classList.remove('on');b.classList.add('on');});grp.appendChild(b);});
+      row.appendChild(grp);left.appendChild(row);});
+    var actions=el('div',null);actions.style.cssText='display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:#fff;padding-top:8px';
+    var submit=el('button','btn','Submit application');
+    var randb=el('button','btn ghost','Fill randomly');
+    var resetb=el('button','btn ghost','Reset');
+    actions.appendChild(submit);actions.appendChild(randb);actions.appendChild(resetb);left.appendChild(actions);
+
+    var right=el('div','shell');right.style.flex='.8';right.style.minWidth='250px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:12px">Hiring decision</div>';
+    var lightWrap=el('div',null);lightWrap.style.cssText='display:flex;flex-direction:column;align-items:center;gap:14px';
+    var stack=el('div',null);stack.style.cssText='display:flex;flex-direction:column;gap:10px;padding:16px;background:#0c1c2e;border-radius:16px';
+    var lg=el('div',null),ly=el('div',null),lr=el('div',null);
+    [lg,ly,lr].forEach(function(d){d.style.cssText='width:56px;height:56px;border-radius:50%;background:#22303f;transition:.3s';});
+    stack.appendChild(lg);stack.appendChild(ly);stack.appendChild(lr);lightWrap.appendChild(stack);
+    var verdict=el('div',null);verdict.id='kr-verdict';verdict.style.cssText='font-size:20px;font-weight:800;text-align:center;color:var(--muted);min-height:26px';verdict.textContent='Awaiting your answers';
+    lightWrap.appendChild(verdict);
+    right.appendChild(lightWrap);
+    var out=el('div','readout');out.id='kr-out';out.style.marginTop='16px';
+    out.innerHTML='This test screens for <b>high conscientiousness</b>, <b>high agreeableness</b>, and <b>low neuroticism</b> \u2014 the traits that predict service performance. Answer all seven, then submit.';
+    right.appendChild(out);
+    host.appendChild(left);host.appendChild(right);
+
+    function setLights(which){lg.style.background=which==='g'?'#2fd06e':'#22303f';lg.style.boxShadow=which==='g'?'0 0 22px #2fd06e':'none';
+      ly.style.background=which==='y'?'#f4c531':'#22303f';ly.style.boxShadow=which==='y'?'0 0 22px #f4c531':'none';
+      lr.style.background=which==='r'?'#e5533c':'#22303f';lr.style.boxShadow=which==='r'?'0 0 22px #e5533c':'none';}
+    function grade(){
+      for(var i=0;i<S.length;i++){if(ans[i]==null){verdict.textContent='Answer all 7 first';verdict.style.color='var(--bad)';return;}}
+      var sc=0;for(var j=0;j<S.length;j++){sc+=(S[j].good==='agree')?ans[j]:(6-ans[j]);}
+      var pct=Math.round((sc-7)/28*100);
+      if(sc>=29){setLights('g');verdict.textContent='\uD83D\uDFE2 GREEN \u2014 fast-tracked';verdict.style.color='#1F8A4C';
+        out.innerHTML='<b>Score '+sc+'/35 ('+pct+'%).</b> Your profile reads as dependable, friendly, and even-keeled \u2014 the manager gets an automatic <b>interview</b> recommendation.';}
+      else if(sc>=22){setLights('y');verdict.textContent='\uD83D\uDFE1 YELLOW \u2014 manager\u2019s call';verdict.style.color='#B08C1F';
+        out.innerHTML='<b>Score '+sc+'/35 ('+pct+'%).</b> A mixed profile. You\u2019re not screened out, but the decision is left to the <b>manager\u2019s discretion</b>.';}
+      else{setLights('r');verdict.textContent='\uD83D\uDD34 RED \u2014 excused';verdict.style.color='#C0472B';
+        out.innerHTML='<b>Score '+sc+'/35 ('+pct+'%).</b> The pattern suggests lower conscientiousness or higher neuroticism, so the applicant is politely <b>excused</b>. (Real applicants never see this label.)';}
+    }
+    submit.addEventListener('click',grade);
+    randb.addEventListener('click',function(){var rows=left.querySelectorAll('.q');
+      S.forEach(function(s,idx){var v=1+Math.floor(Math.random()*5);ans[idx]=v;});
+      // reflect in buttons
+      var groups=left.querySelectorAll('div');var gi=0;
+      var allGrps=[];left.querySelectorAll('.q').forEach(function(){});
+      // simpler: re-render selections
+      var btnGroups=left.querySelectorAll('.q');
+      // mark buttons
+      var grpEls=[];var kids=left.children;
+      // fallback: iterate over each statement's button group by index
+      var groupsList=left.querySelectorAll('div > .q');
+      var idx2=0;
+      Array.prototype.forEach.call(left.querySelectorAll('.q'),function(qEl){
+        var grp=qEl.nextSibling;var v=ans[idx2];
+        if(grp){var bs=grp.querySelectorAll('.lk');for(var m=0;m<bs.length;m++){bs[m].classList.toggle('on',(m+1)===v);}}
+        idx2++;});
+      grade();});
+    resetb.addEventListener('click',function(){for(var i=0;i<S.length;i++)ans[i]=null;var ls=left.querySelectorAll('.lk');for(var j=0;j<ls.length;j++)ls[j].classList.remove('on');
+      setLights('');verdict.textContent='Awaiting your answers';verdict.style.color='var(--muted)';
+      out.innerHTML='This test screens for <b>high conscientiousness</b>, <b>high agreeableness</b>, and <b>low neuroticism</b> \u2014 the traits that predict service performance. Answer all seven, then submit.';});
+  }
+
+  /* ===== TOOL 11: FAKING SCATTER ===== */
+  function buildFaking(){
+    var host=document.getElementById('tool-faking');if(!host)return;
+    // base points: x = integrity score (low=dishonest), y = counterproductive behavior (high=frequent)
+    var BX=[15,22,28,35,40,48,55,62,68,75,82,90];
+    var BY=[70,46,64,52,72,40,58,48,66,38,60,44];
+    var left=el('div','shell');left.style.flex='1.2';
+    var W=560,H=430,ml=64,mr=26,mt=24,mb=52,pw=W-ml-mr,ph=H-mt-mb;
+    function PX(x){return ml+(x/100)*pw;}
+    function PY(y){return mt+(1-(y/100))*ph;}
+    var svg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%'});
+    svg.appendChild(sv('line',{x1:ml,y1:mt,x2:ml,y2:mt+ph,stroke:'#9db3c7','stroke-width':1.4}));
+    svg.appendChild(sv('line',{x1:ml,y1:mt+ph,x2:ml+pw,y2:mt+ph,stroke:'#9db3c7','stroke-width':1.4}));
+    // axis labels
+    function txt(x,y,s,rot,sz,col){var t=sv('text',{x:x,y:y,'text-anchor':'middle','font-size':(sz||11),fill:(col||'#5d7183'),'font-family':'ui-monospace,monospace'});if(rot)t.setAttribute('transform','rotate('+rot+' '+x+' '+y+')');t.textContent=s;svg.appendChild(t);}
+    txt(ml,mt+ph+22,'\u2190 dishonest',0,11);txt(ml+pw,mt+ph+22,'honest \u2192',0,11);
+    txt(ml+pw/2,H-8,'Integrity test score',0,12,'#33495f');
+    txt(22,mt+12,'frequent',90,11);txt(22,mt+ph-12,'rare',90,11);
+    txt(30,mt+ph/2,'Counterproductive behavior',90,12,'#33495f');
+    // trend line (drawn, updated)
+    var trend=sv('line',{x1:0,y1:0,x2:0,y2:0,stroke:'#C9A227','stroke-width':2.5,'stroke-dasharray':'7 5',opacity:.85});svg.appendChild(trend);
+    // dots
+    var dots=BX.map(function(x,i){var c=sv('circle',{cx:PX(x),cy:PY(BY[i]),r:8,fill:'#00356B',opacity:.82,style:'transition:cx .5s cubic-bezier(.2,.8,.2,1)'});svg.appendChild(c);return c;});
+    left.appendChild(svg);
+    var right=el('div','shell');right.style.flex='.8';right.style.minWidth='250px';right.style.background='linear-gradient(180deg,#fff,#f3f8fd)';
+    right.innerHTML='<div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--yale-2);text-transform:uppercase;margin-bottom:14px">Amount of faking</div>';
+    var slid=document.createElement('input');slid.type='range';slid.min=0;slid.max=100;slid.value=0;right.appendChild(slid);
+    var slabel=el('div',null,'<div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#9db3c7;margin-top:4px"><span>honest answers</span><span>everyone fakes</span></div>');right.appendChild(slabel);
+    var rbox=el('div',null);rbox.style.cssText='margin-top:20px;text-align:center';
+    rbox.innerHTML='<div style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase">Correlation with real behavior</div><div id="fk-r" style="font-family:var(--serif);font-size:44px;font-weight:700;color:var(--yale)">\u2013.35</div>';
+    right.appendChild(rbox);
+    var refs=el('div',null);refs.style.cssText='display:flex;justify-content:center;gap:10px;margin-top:4px';
+    refs.innerHTML='<span class="tag">honest data \u2248 \u2013.35</span><span class="tag">faked data \u2248 \u2013.30</span>';right.appendChild(refs);
+    var out=el('div','readout');out.id='fk-out';out.style.marginTop='16px';
+    out.innerHTML='At zero faking the score correlates about \u2013.35 with counterproductive behavior. Now slide it up \u2014 every dot drifts toward \u201chonest,\u201d but the correlation barely moves. <b>Faking doesn\u2019t break the test.</b>';
+    right.appendChild(out);
+    host.appendChild(left);host.appendChild(right);
+
+    function update(){var f=(+slid.value)/100;
+      var xs=[],ys=[];
+      BX.forEach(function(bx,i){var shift=f*(18+(100-bx)*0.12);var nx=clamp(bx+shift,0,98);
+        dots[i].setAttribute('cx',PX(nx));xs.push(nx);ys.push(BY[i]);});
+      var r=pearson(xs,ys);
+      document.getElementById('fk-r').textContent=(r<0?'\u2013':'')+Math.abs(r).toFixed(2).replace(/^0/,'');
+      // trend line via least squares
+      var n=xs.length,mx=0,my=0;for(var i=0;i<n;i++){mx+=xs[i];my+=ys[i];}mx/=n;my/=n;
+      var num=0,den=0;for(i=0;i<n;i++){num+=(xs[i]-mx)*(ys[i]-my);den+=(xs[i]-mx)*(xs[i]-mx);}
+      var slope=den?num/den:0,b=my-slope*mx;
+      trend.setAttribute('x1',PX(5));trend.setAttribute('y1',PY(clamp(slope*5+b,0,100)));
+      trend.setAttribute('x2',PX(98));trend.setAttribute('y2',PY(clamp(slope*98+b,0,100)));
+      if(f>0.05){out.innerHTML='Faking level: <b>'+Math.round(f*100)+'%</b>. Everyone shifted toward \u201chonest,\u201d yet the correlation is still about <b>'+((r<0?'\u2013':'')+Math.abs(r).toFixed(2).replace(/^0/,''))+'</b>. Because people fake by <b>similar amounts</b>, the rank order \u2014 and the test\u2019s validity \u2014 survives.';}
+    }
+    slid.addEventListener('input',update);
+    // init trend
+    (function(){var xs=BX.slice(),ys=BY.slice();var n=xs.length,mx=0,my=0;for(var i=0;i<n;i++){mx+=xs[i];my+=ys[i];}mx/=n;my/=n;var num=0,den=0;for(i=0;i<n;i++){num+=(xs[i]-mx)*(ys[i]-my);den+=(xs[i]-mx)*(xs[i]-mx);}var slope=num/den,b=my-slope*mx;trend.setAttribute('x1',PX(5));trend.setAttribute('y1',PY(clamp(slope*5+b,0,100)));trend.setAttribute('x2',PX(98));trend.setAttribute('y2',PY(clamp(slope*98+b,0,100)));var r=pearson(xs,ys);document.getElementById('fk-r').textContent=(r<0?'\u2013':'')+Math.abs(r).toFixed(2).replace(/^0/,'');})();
+  }
+
+})();
+</script>
+</body>
+</html>
